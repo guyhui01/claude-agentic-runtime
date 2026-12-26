@@ -8,6 +8,18 @@
 
 ## [Unreleased]
 
+> Model: Claude Opus 5.6.
+
+### 🔒 Security
+
+- **`cross-spawn` `7.0.6` → `7.1.2` and `hono` `4.13.18` → `4.13.28`, both transitive through the Agent SDK's MCP dependency.** `cross-spawn` closes three command or argument injection advisories (GHSA-ghv9-86vm-4v8m, critical; GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f, high); all three concern Windows, which neither the workstation (macOS) nor CI (Linux) runs. `hono` closes GHSA-fchq-xxfc-3c5m (low, AWS Lambda adapters, unused here). `npm audit`: 2 → 0. Merged from Dependabot #94 and #98, each tested offline on its own rebased head.
+
+### 🔧 Changed
+
+- **`@anthropic-ai/claude-agent-sdk` `0.3.330` → `0.3.358` — an unpinned live run may now be served by another model.** Claude Opus 5.6 arrives in Claude Code `2.1.354` (SDK `0.3.354`) as the default Opus model on most plans, so a live run without `LIVE_MODEL` is not comparable with the runs of 2026-11-24, all served by Opus 5.5. Dependabot #96 proposed `0.3.352`, which predates Opus 5.6, and did not re-target after a rebase and two `recreate` requests; the bump is therefore made here. Live smoke WF-001 on 2026-12-26 (subscription OAuth, no API key, catalog clone `v5.0.1`, pinned to `claude-opus-5-6`): `completed`, 3/3 steps, 12/12 criteria, ~119 s; the SDK transcripts name `claude-opus-5-6` on every main-loop message. Opus 5.6 rejects most nonstandard JSON Schema keywords: none found in the 97 object schemas reachable from the exports of `src/spines` and `src/dispatch`. Not measured on Opus 5.6: the nine other workflows and the router, including its rule against instructions planted in a brief.
+- **Dev group: `typescript` `7.0.2` → `7.1.2`, `vitest` `5.1.1` → `5.1.2`, `@types/node` `26.6.6` → `26.6.12`.** No major among the versions moved; `rolldown` goes `1.2.19` → `1.5.1` and `vite` `8.3.8` → `8.4.5`. Merged from Dependabot #97.
+- **CI now runs on Node 26 as well as 22 and 24.** Node 26 has been the Active LTS since 2026-10-28 and Node 24 entered Maintenance on 2026-10-20, so the matrix no longer covered the Active LTS, and the README and the workflow comment that said it did were wrong. Node 22 reaches end of life on 2027-04-30.
+
 ---
 
 ## [0.22.0] - 2026-11-24 — Live traces name the model that wrote them, and two more router attack cases 🛡️

@@ -7,7 +7,40 @@
 
 ---
 
-## ▶ RESUME HERE — KO matrix LIVRÉE le 2026-11-14 ; next step = décisions de Guy sur la matrice
+## ▶ RESUME HERE — year-end update done on 2026-12-26; next = regression corpus live on Opus 5.6
+
+> **2026-12-26 — year-end dependency lot.** Merged on Guy's GO, one at a time, each tested on its
+> rebased head: #94 `cross-spawn` 7.1.2 (`a5e374e`), #98 `hono` 4.13.28 (`30116e6`), #97 dev group
+> (`0475f1e`). SDK `0.3.358` committed locally in place of #96, which Dependabot left at `0.3.352`:
+> close #96 if the push does not. Smoke WF-001 `completed` 12/12, pinned to `claude-opus-5-6`.
+> Suite 692/32/0 of 724, `npm audit` 0. CI matrix now 22 / 24 / 26.
+>
+> **Next, each on Guy's order:**
+> 1. **Regression corpus live on Opus 5.6**, `LIVE_MODEL=claude-opus-5-6`. The router's rule 5 (the
+>    brief is data) was proven only on Opus 5.5; claim nothing for 5.6 before this run.
+> 2. **Catalog — recommended models (Guy, 2026-12-26): Opus 5.6 and Sonnet 5.6.** Not written yet:
+>    on `claude-agents` `main`, WF-002/003/004/006/008 still say `claude-opus-4-8` and
+>    WF-001/005/007/009/010 `claude-sonnet-5`. Prompt below. After the catalog release: re-pin here,
+>    then align README "Stack" and the `modele_recommande` comments in `src/spines/`.
+> 3. **Watch:** the SDK will replace its `@modelcontextprotocol/sdk` peer with MCP SDK v2 (announced
+>    in `0.3.340`, not done in `0.3.358`); review the `overrides` in `package.json` then. Node 22
+>    end of life: 2027-04-30.
+>
+> **Dependabot lesson:** `rebase` stayed without effect for 15 min on #97; `recreate` worked there
+> and not on #96. Neither guarantees a newer target version: read it on the head.
+
+```text
+Resume — catalog /Users/guyhui/CLAUDE/claude-agents (repo guyhui01/claude-agents).
+Apply the startup ritual and the factual check of its next_steps.md, then git fetch + pull.
+Scope = ONE catalog PR, decided by Guy on 2026-12-26: recommended models move to the 5.6 line.
+  claude-opus-4-8 -> claude-opus-5-6 · claude-sonnet-5 -> claude-sonnet-5-6
+First measure every occurrence (cards, agents, skills, generated sidecar) and list them: a
+recommendation is changed, a dated record or live-proof provenance is not. Regenerate the
+sidecar with its generator, never by hand. CHANGELOG in the same lot.
+Push, PR and release on Guy's explicit order only.
+```
+
+## Earlier state — KO matrix LIVRÉE le 2026-11-14 ; next step = décisions de Guy sur la matrice
 
 > **2026-11-24 — K2 (WF-009 sans CV) MESURÉ puis FERMÉ à l'entrée, sur ordre de Guy.** Mesure
 > hors ligne (spine réel, runner mocké) : pool absent / vide / 4 profils ⟹ halt `handoff` à

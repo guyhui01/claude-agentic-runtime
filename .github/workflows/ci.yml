@@ -29,14 +29,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Maintenance LTS + Active LTS. Node 20 was dropped on 2026-07-30: it
-        # reached END OF LIFE on 2026-03-24, so half the matrix was spent on a
-        # dead runtime while Node 24 — the Active LTS, and a version `engines`
-        # claimed to support — was never exercised. `engines` moved to ">=22" in
-        # the same lot: claiming support for a runtime nothing tests is the same
-        # class of empty guarantee. Node 26 (Current) is the workstation's own
-        # version, so it is covered by every local run.
-        node: ["22", "24"]
+        # Every LTS line still supported: 22 and 24 (Maintenance), 26 (Active,
+        # LTS since 2026-10-28). Dates: nodejs/Release `schedule.json`, read on
+        # 2026-12-26. Node 22 reaches END OF LIFE on 2027-04-30: drop it then,
+        # and move `engines` and the `Setup Node 22` step below in the same lot.
+        # Node 20 was dropped on 2026-07-30 for the same reason: `engines` must
+        # not claim a runtime nothing tests, nor CI spend time on a dead one.
+        node: ["22", "24", "26"]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
