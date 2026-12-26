@@ -20,6 +20,19 @@ so the oracle lists each document that supports the answer:
 
 Any other citation is listed for Guy to read. `expectedValue` is for that reading too: no model scores it.
 
+## Definition to give the step
+
+`contradictory`: two documents of the dossier give incompatible answers to the fact, including when one
+states a rule and the other shows what is done in practice.
+
+The step receives this definition for all 12 facts, without naming F02. Otherwise "evidenced: no, not
+always" would be a defensible answer to F02.
+
+## Confirmation by Guy
+
+- F02 and the definition above: confirmed on 2026-12-26.
+- The 11 other facts and the reading rule: pending.
+
 ## Known limits of the dossier
 
 - Claude wrote the documents and a Claude model is tested on them.
