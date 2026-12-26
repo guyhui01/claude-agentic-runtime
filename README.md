@@ -77,7 +77,7 @@ Building blocks (the rest is carried by the Claude Agent SDK):
 
 ## Stack
 
-Claude Agent SDK (execution substrate) · JSON Schema (contracts + sidecar) · Opus 4.8 / Sonnet 5 depending on the step — the per-workflow `modele_recommande` is a **catalog artifact**, read verbatim; which model a given live proof is routed to is a runtime decision.
+Claude Agent SDK (execution substrate) · JSON Schema (contracts + sidecar) · Opus 5.6 / Sonnet 5.6 depending on the workflow — the per-workflow `modele_recommande` is a **catalog artifact**, read verbatim; which model a given live proof is routed to is a runtime decision.
 
 ## License
 

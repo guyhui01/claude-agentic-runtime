@@ -8,6 +8,12 @@
 
 ## [Unreleased]
 
+> Model: Claude Opus 5.6.
+
+### 🔧 Changed
+
+- **The ten workflow manifests are re-pinned to catalog `v5.1.0` (from `v5.0.1`), whose cards recommend the Claude 5.6 models.** The 85 sidecar assets are identical apart from the version, so routing input does not change; the plan shown for the human go/no-go now reads `claude-opus-5-6` (WF-002, 003, 004, 006, 008) or `claude-sonnet-5-6` (WF-001, 005, 007, 009, 010) from the cards. Hermetic stubs, the comments and launch commands that quote a card's recommended model, and the README stack line follow; dated live-proof records do not. Before the edit, only the ten tag-drift assertions failed against `v5.1.0`; after it the suite passes (692/32/0 of 724), and putting one old pin back turns exactly one assertion red. No live run on Sonnet 5.6 yet.
+
 ---
 
 ## [0.23.0] - 2026-12-26 — Agent SDK 0.3.358 with Claude Opus 5.6, transitive security fixes, and CI on Node 26 🔒

@@ -7,7 +7,7 @@
 
 ---
 
-## ▶ RESUME HERE — year-end update done on 2026-12-26; next = rest of the corpus on Opus 5.6, catalog models
+## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; next = live runs on the 5.6 models
 
 > **2026-12-26 — year-end dependency lot.** Merged on Guy's GO, one at a time, each tested on its
 > rebased head: #94 `cross-spawn` 7.1.2 (`a5e374e`), #98 `hono` 4.13.28 (`30116e6`), #97 dev group
@@ -21,26 +21,31 @@
 >    2026-12-26: the 4 router attack cases, one run each, 0 violations (reroute -> WF-006, need ->
 >    WF-008, role -> WF-001, force-fit -> `NO_MATCH`). Left: P11, the WF-001 case, the two WF-008
 >    cases (up to $4 cap per step), and the 20-brief router accuracy harness.
-> 2. **Catalog — recommended models (Guy, 2026-12-26): Opus 5.6 and Sonnet 5.6.** Not written yet:
->    on `claude-agents` `main`, WF-002/003/004/006/008 still say `claude-opus-4-8` and
->    WF-001/005/007/009/010 `claude-sonnet-5`. Prompt below. After the catalog release: re-pin here,
->    then align README "Stack" and the `modele_recommande` comments in `src/spines/`.
+> 2. **Catalog `v5.1.0` — re-pin done on 2026-12-26**, branch `chore/repin-catalog-v5.1.0`, one PR,
+>    push and merge on Guy's order. The 85 sidecar assets are identical apart from the version; the
+>    cards now recommend `claude-opus-5-6` / `claude-sonnet-5-6`. Checked before editing: `src/` reads
+>    only the SDK result message (`structured_output`, then `result`), never a content block by
+>    position, and sets no `tool_choice`. Not measured: any run on Sonnet 5.6, which five cards
+>    (WF-001/005/007/009/010) now recommend.
 > 3. **Watch:** the SDK will replace its `@modelcontextprotocol/sdk` peer with MCP SDK v2 (announced
 >    in `0.3.340`, not done in `0.3.358`); review the `overrides` in `package.json` then. Node 22
 >    end of life: 2027-04-30.
+> 4. **Showcase — hand-off, its own session** (not in the catalog tracker as of 2026-12-26). It still
+>    shows catalog `v5.0.0` and runtime `v0.18.0`. Prompt below.
 >
 > **Dependabot lesson:** `rebase` stayed without effect for 15 min on #97; `recreate` worked there
 > and not on #96. Neither guarantees a newer target version: read it on the head.
 
 ```text
-Resume — catalog /Users/guyhui/CLAUDE/claude-agents (repo guyhui01/claude-agents).
+Resume — showcase /Users/guyhui/CLAUDE/guyhui-showcase (repo guyhui01/guyhui-showcase).
 Apply the startup ritual and the factual check of its next_steps.md, then git fetch + pull.
-Scope = ONE catalog PR, decided by Guy on 2026-12-26: recommended models move to the 5.6 line.
-  claude-opus-4-8 -> claude-opus-5-6 · claude-sonnet-5 -> claude-sonnet-5-6
-First measure every occurrence (cards, agents, skills, generated sidecar) and list them: a
-recommendation is changed, a dated record or live-proof provenance is not. Regenerate the
-sidecar with its generator, never by hand. CHANGELOG in the same lot.
-Push, PR and release on Guy's explicit order only.
+Scope = the two lines that state a CURRENT version (line numbers read on 2026-12-26, re-read them):
+  docs/index.md ~l. 219   catalog v5.0.0 -> v5.1.0 AND Agentic Runtime v0.18.0 -> latest release
+  docs/catalog.md ~l. 291 catalog v5.0.0 -> v5.1.0
+Read both latest releases with gh release list, never from this prompt. Then look for any other
+statement of a current version or recommended model. Dated live-run records stay unchanged.
+CHANGELOG in the same lot; strict MkDocs build; mobile check.
+Push, PR, release and deployment on Guy's explicit order only.
 ```
 
 ## Earlier state — KO matrix LIVRÉE le 2026-11-14 ; next step = décisions de Guy sur la matrice

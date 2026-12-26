@@ -16,7 +16,7 @@
  * an ordinary blocking eval gate, and both gateways are OPTIONAL bypasses, so the
  * spine is a linear twin of WF-003/004. Same `Management & Consulting` domain as
  * WF-004/006 — it adds a backbone, not a new domain. It is the runtime's lightest
- * chain (3 agents) and the workflow's `modele_recommande` is `claude-sonnet-5`.
+ * chain (3 agents) and the workflow's `modele_recommande` is `claude-sonnet-5-6`.
  *
  * Numeric DoD counts from the workflow ("Top 5 highlights", "1-3 topics",
  * "1-3 LinkedIn posts") are split: a relaxed BLOCKING floor (a meaningful deliverable

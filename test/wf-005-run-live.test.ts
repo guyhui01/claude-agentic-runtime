@@ -11,10 +11,10 @@
  * otherwise `failed` fail-closed at the first unsatisfied eval gate. Auth:
  * subscription OAuth only.
  *
- * Recommended model for this light weekly-cadence workflow: `claude-sonnet-5` (the
- * catalog's `modele_recommande`). Route it with `LIVE_MODEL=claude-sonnet-5` (full id).
+ * Recommended model for this light weekly-cadence workflow: `claude-sonnet-5-6` (the
+ * catalog's `modele_recommande`). Route it with `LIVE_MODEL=claude-sonnet-5-6` (full id).
  *
- * Launch: `LIVE_RUN=1 LIVE_MODEL=claude-sonnet-5 npx vitest run test/wf-005-run-live.test.ts`
+ * Launch: `LIVE_RUN=1 LIVE_MODEL=claude-sonnet-5-6 npx vitest run test/wf-005-run-live.test.ts`
  */
 import { describe, it, expect } from "vitest";
 import { existsSync, writeFileSync, mkdirSync } from "node:fs";

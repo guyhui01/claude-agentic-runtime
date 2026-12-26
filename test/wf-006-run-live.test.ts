@@ -14,10 +14,10 @@
  * (a NO-GO at STEP-01 would be a documented no-bid, but the NO-GO halt is already
  * proven deterministically offline in the hermetic tests). Auth: subscription OAuth only.
  *
- * Recommended model for this high-stakes commercial workflow: `claude-opus-4-8` (the
- * catalog's `modele_recommande`). Route it with `LIVE_MODEL=claude-opus-4-8`.
+ * Recommended model for this high-stakes commercial workflow: `claude-opus-5-6` (the
+ * catalog's `modele_recommande`). Route it with `LIVE_MODEL=claude-opus-5-6`.
  *
- * Launch: `LIVE_RUN=1 LIVE_MODEL=claude-opus-4-8 npx vitest run test/wf-006-run-live.test.ts`
+ * Launch: `LIVE_RUN=1 LIVE_MODEL=claude-opus-5-6 npx vitest run test/wf-006-run-live.test.ts`
  */
 import { describe, it, expect } from "vitest";
 import { existsSync, writeFileSync, mkdirSync } from "node:fs";

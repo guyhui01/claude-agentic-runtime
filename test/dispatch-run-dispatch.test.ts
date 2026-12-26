@@ -26,14 +26,14 @@ const WF001_ASSET: Asset = {
   path: "workflows/WF-001.md",
   title: "AI Product Scoping",
   description: "Client brief → prioritized backlog + acceptance criteria",
-  catalogVersion: "v5.0.1",
-  source: { file: "workflows/WF-001.md", catalogTag: "v5.0.1" },
+  catalogVersion: "v5.1.0",
+  source: { file: "workflows/WF-001.md", catalogTag: "v5.1.0" },
   dependsOn: ["AGENT-BUSINESS-ANALYST"],
 };
 
 const SIDECAR: Sidecar = {
   schemaVersion: "1.0",
-  catalog: { name: "claude-agents", version: "v5.0.1" },
+  catalog: { name: "claude-agents", version: "v5.1.0" },
   generatedAt: "2026-07-19T00:00:00Z",
   assets: [
     {
@@ -42,8 +42,8 @@ const SIDECAR: Sidecar = {
       path: "agents/ba.md",
       title: "BA",
       description: "d",
-      catalogVersion: "v5.0.1",
-      source: { file: "agents/ba.md", catalogTag: "v5.0.1" },
+      catalogVersion: "v5.1.0",
+      source: { file: "agents/ba.md", catalogTag: "v5.1.0" },
     },
     WF001_ASSET,
   ],
@@ -53,7 +53,7 @@ const FAKE_PLAN: ExecutionPlan = {
   workflow: "WF-001",
   title: "AI Product Scoping",
   durationEstimate: "45-90 min",
-  recommendedModel: "claude-sonnet-5",
+  recommendedModel: "claude-sonnet-5-6",
 };
 const fakePlanBuilder = () => FAKE_PLAN;
 
@@ -165,10 +165,10 @@ describe("runDispatch — pipeline order and bounded retry", () => {
 
 describe("extractPlanFields — card YAML parsing (pure)", () => {
   it("reads duree_estimee and modele_recommande verbatim", () => {
-    const card = 'id: "WF-001"\nduree_estimee: "45-90 min"\nmodele_recommande: "claude-sonnet-5"\n';
+    const card = 'id: "WF-001"\nduree_estimee: "45-90 min"\nmodele_recommande: "claude-sonnet-5-6"\n';
     expect(extractPlanFields(card)).toEqual({
       durationEstimate: "45-90 min",
-      recommendedModel: "claude-sonnet-5",
+      recommendedModel: "claude-sonnet-5-6",
     });
   });
 
