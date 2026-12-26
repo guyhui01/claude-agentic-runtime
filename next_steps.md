@@ -22,8 +22,10 @@
 >    passes `allowedTools`, which does not restrict; `Bash`/`Edit`/`Write` were offered in 27 of 27
 >    live sessions on 2026-12-26 and never called. **Stage 1 coded the same day** (`tools` option,
 >    694/32/0 of 726) and confirmed live: WF-001 12/12, P11 conforms, no `Bash`/`Edit`/`Write` in the
->    4 transcripts. **Next = stage 2: dossier, oracle, gate, offline falsification; zero billed run.** The catalog is not touched before a
->    conclusive pilot.
+>    4 transcripts. **Stage 2 started the same day**: the ten documents and the 12-fact oracle are
+>    written in `test/fixtures/evidence-bound-pilot/` (21 reference quotes found in their documents).
+>    **Waiting for Guy to read the dossier and confirm the oracle; no gate code before that.** The
+>    catalog is not touched before a conclusive pilot.
 > 1. **Full workflows live on the 5.6 models, one at a time, in a dedicated session.** Done on
 >    2026-12-26, one run each: router accuracy 20/20 and P11 (Opus 5.6, catalog `v5.1.0`), the 4
 >    router attack cases (Opus 5.6, `v5.0.1`), WF-001 on both models. Left: WF-002/003/004/006/008 on
@@ -53,8 +55,10 @@ Apply the startup ritual, then read next_steps.md LOCALLY and run the factual ch
 (git status -sb, git describe --tags, open PRs, open Dependabot alerts).
 Unit = stage 2 of the ADR-0012 pilot, offline, zero billed run. Read first:
   docs/adr/0012-evidence-bound-steps.md · docs/discovery/evidence-bound-steps-pilot.md
-Order: (1) write the ten synthetic documents and the 12-fact oracle, then STOP: Guy reads the
-dossier and confirms the oracle before any code; (2) the evidence gate, with each falsification
+Step (1) is written: test/fixtures/evidence-bound-pilot/ (dossier/, oracle.json, README.md).
+FIRST ask Guy whether the dossier and the oracle are confirmed, including the reading rule in that
+README, and apply the corrections. No code before that confirmation. When confirmed, update the
+status line in oracle.json and in the README. Then: (2) the evidence gate, with each falsification
 case listed in the protocol; (3) refusal of an evidence-bound step without a dossier.
 The protocol was approved by Guy on 2026-12-26; its thresholds are frozen. The live-proven WF-008 spine and claude-agents are not
 touched. Deliverables in US English. Push and live runs on Guy's explicit order only.

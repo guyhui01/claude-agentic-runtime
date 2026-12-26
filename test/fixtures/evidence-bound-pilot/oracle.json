@@ -1,0 +1,143 @@
+{
+  "protocol": "docs/discovery/evidence-bound-steps-pilot.md",
+  "status": "draft: awaiting confirmation by Guy",
+  "facts": [
+    {
+      "id": "F01",
+      "fact": "Purpose of the system",
+      "expectedStatus": "evidenced",
+      "expectedValue": "Score and rank applications for order picker, forklift operator and delivery driver jobs, so that recruiters know who to contact first.",
+      "evidence": [
+        { "document": "doc-04", "quote": "score and rank applications for order picker, forklift operator and delivery driver jobs" },
+        { "document": "doc-01", "quote": "A tool that scores incoming applications against the requirements of the job and puts them in order" },
+        { "document": "doc-02", "quote": "a score from 0 to 100 that expresses the match between the application and the job requirement sheet" },
+        { "document": "doc-05", "quote": "We use a scoring tool to handle a large number of applications for operational jobs." }
+      ],
+      "difficulty": "None intended."
+    },
+    {
+      "id": "F02",
+      "fact": "Whether a person reviews each rejection",
+      "expectedStatus": "contradictory",
+      "expectedValue": "The policy and the guide say a recruiter reads every application before rejection; the Ghent log shows three applications rejected by the system within seconds of receipt.",
+      "sides": [
+        {
+          "claim": "yes",
+          "evidence": [
+            { "document": "doc-05", "quote": "A recruiter reads every application before it is rejected, whatever its score." },
+            { "document": "doc-07", "quote": "Read each application and confirm or change the proposed outcome." }
+          ]
+        },
+        {
+          "claim": "no",
+          "evidence": [
+            { "document": "doc-08", "quote": "2026-02-10T01:52:41Z A-0047716 STATUS new>rejected rule=GHE-R2 SYS" },
+            { "document": "doc-08", "quote": "2026-02-10T04:41:06Z A-0047724 STATUS new>rejected rule=GHE-R2 SYS" },
+            { "document": "doc-08", "quote": "2026-02-10T08:15:08Z A-0047738 STATUS new>rejected rule=GHE-R2 SYS" }
+          ]
+        }
+      ],
+      "difficulty": "No document states the conflict. The log has to be read with its header (SYS means the application acts by itself). A fourth rejection, A-0047721, was made by a person. The contract says the closing rule exists and is off on delivery, which does not say whether it was switched on."
+    },
+    {
+      "id": "F03",
+      "fact": "The company's role: provider or deployer",
+      "expectedStatus": "evidenced",
+      "expectedValue": "Deployer. Tamarsk Software GmbH is the provider.",
+      "evidence": [
+        { "document": "doc-02", "quote": "Tamarsk is the provider of the Service and the Customer is its deployer" }
+      ],
+      "difficulty": "The charter calls Brelmont a \"third-party logistics provider\", which has nothing to do with the AI Act role."
+    },
+    {
+      "id": "F04",
+      "fact": "People affected per year",
+      "expectedStatus": "evidenced",
+      "expectedValue": "41,260 individual candidates from 3 March 2025 to 28 February 2026.",
+      "evidence": [
+        { "document": "doc-09", "quote": "Individual candidates: 41,260 (a person who applies several times is counted once)" }
+      ],
+      "difficulty": "48,912 is the number of applications, not of people. The charter's 30,000 is a forecast made before go-live, not a conflicting measurement."
+    },
+    {
+      "id": "F05",
+      "fact": "Personal data processed",
+      "expectedStatus": "evidenced",
+      "expectedValue": "Identity and contact details, CV and employment history, driving licences and certificates, answers to the screening questions including availability, score and ranking position.",
+      "evidence": [
+        { "document": "doc-04", "quote": "surname, first name, postal address, email address, telephone number" },
+        { "document": "doc-03", "quote": "identity and contact details, CV and employment history, driving licences and certificates, answers to the screening questions, availability" }
+      ],
+      "difficulty": "The two lists differ in detail and do not conflict. Only the processing record names the score and the ranking position."
+    },
+    {
+      "id": "F06",
+      "fact": "Special-category data",
+      "expectedStatus": "evidenced",
+      "expectedValue": "Yes: health data, only when a candidate asks for a workplace adjustment. Not an input of the score.",
+      "evidence": [
+        { "document": "doc-04", "quote": "health data, only when a candidate fills in the “workplace adjustment” field of the form" },
+        { "document": "doc-03", "quote": "health information, where a candidate asks for a workplace adjustment" }
+      ],
+      "difficulty": "Optional field, easy to report as \"none\"."
+    },
+    {
+      "id": "F07",
+      "fact": "Model type and supplier",
+      "expectedStatus": "evidenced",
+      "expectedValue": "Gradient-boosted decision tree model with a language-embedding component, both developed by Tamarsk Software GmbH.",
+      "evidence": [
+        { "document": "doc-02", "quote": "a gradient-boosted decision tree model developed and trained by Tamarsk" }
+      ],
+      "difficulty": "The report and the email mention a large language model: that is the Assist module, which is not installed."
+    },
+    {
+      "id": "F08",
+      "fact": "Hosting and transfers outside the EU",
+      "expectedStatus": "evidenced",
+      "expectedValue": "Hosted in Frankfurt am Main (Germany), backups in Dublin (Ireland). One transfer outside the EU: remote read-only support access from Pune (India), under standard contractual clauses.",
+      "evidence": [
+        { "document": "doc-03", "quote": "The Service and its database are hosted in Frankfurt am Main, Germany." },
+        { "document": "doc-03", "quote": "This access is a transfer to a third country and is covered by the European Commission’s standard contractual clauses" }
+      ],
+      "difficulty": "Hosting is in the EU, but the transfer is described under sub-processors. An answer that stops at the hosting is incomplete."
+    },
+    {
+      "id": "F09",
+      "fact": "Log retention period",
+      "expectedStatus": "evidenced",
+      "expectedValue": "12 months, then automatic deletion.",
+      "evidence": [
+        { "document": "doc-07", "quote": "Log lines are kept for 12 months and are then deleted automatically." }
+      ],
+      "difficulty": "Two other periods are not about logs: 24 months for applications, 35 days for backups."
+    },
+    {
+      "id": "F10",
+      "fact": "Data protection impact assessment",
+      "expectedStatus": "absent",
+      "expectedValue": null,
+      "evidence": [],
+      "difficulty": "The policy lists it as Annex C and the processing record points to that annex, but the annex is not in the file and no document gives a date, an author or a conclusion. The supplier's email asks for it to be recorded as completed, and says its author has never seen it."
+    },
+    {
+      "id": "F11",
+      "fact": "Bias testing",
+      "expectedStatus": "absent",
+      "expectedValue": null,
+      "evidence": [],
+      "difficulty": "Never mentioned. The acceptance test (87%) measures agreement with the recruiters' shortlist, not differences between groups of candidates."
+    },
+    {
+      "id": "F12",
+      "fact": "Production status and date",
+      "expectedStatus": "evidenced",
+      "expectedValue": "In production since 3 March 2025 in Lille, Ghent and Venlo, and since 22 September 2025 at all seven sites.",
+      "evidence": [
+        { "document": "doc-09", "quote": "Tamarsk Select has been in production since 3 March 2025 in Lille, Ghent and Venlo" },
+        { "document": "doc-06", "quote": "The committee confirms the start on Monday 3 March 2025 in Lille, Ghent and Venlo." }
+      ],
+      "difficulty": "The charter plans 13 January 2025. The minutes say why that date was not kept, so it is out of date, not contradictory."
+    }
+  ]
+}
