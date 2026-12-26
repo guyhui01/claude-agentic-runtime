@@ -25,8 +25,9 @@
 >    push and merge on Guy's order. The 85 sidecar assets are identical apart from the version; the
 >    cards now recommend `claude-opus-5-6` / `claude-sonnet-5-6`. Checked before editing: `src/` reads
 >    only the SDK result message (`structured_output`, then `result`), never a content block by
->    position, and sets no `tool_choice`. Not measured: any run on Sonnet 5.6, which five cards
->    (WF-001/005/007/009/010) now recommend.
+>    position, and sets no `tool_choice`. Smoke WF-001 on
+>    `claude-sonnet-5-6`, catalog `v5.1.0`: `completed` 12/12 (2026-12-26). Not measured on Sonnet
+>    5.6: WF-005/007/009/010, whose cards now recommend it.
 > 3. **Watch:** the SDK will replace its `@modelcontextprotocol/sdk` peer with MCP SDK v2 (announced
 >    in `0.3.340`, not done in `0.3.358`); review the `overrides` in `package.json` then. Node 22
 >    end of life: 2027-04-30.
