@@ -20,6 +20,9 @@
  *      or local settings reach a step — no `CLAUDE.md`, no `~/.claude/rules/`, no
  *      hooks. Probed 2026-11-14: only the empty list isolates; dropping `'user'`
  *      alone still loads `CLAUDE.md` and the rules.
+ *   6. `tools` FORCED to the agent's own list, `[]` when it declares none. The
+ *      SDK's `allowedTools` only pre-approves: with it alone, `Bash`, `Edit` and
+ *      `Write` were offered in the 27 live sessions of 2026-12-26 (none called).
  *
  * ENFORCED output format (§2.4-B.3): when the call carries an `outputSchema`
  * (= `contract.output`), the runner appends an instruction to the prompt asking
@@ -125,7 +128,7 @@ export interface QueryRunnerDeps {
 }
 
 /**
- * Builds a `StepRunner` wrapping `query()`. The returned runner applies the 4
+ * Builds a `StepRunner` wrapping `query()`. The returned runner applies the
  * guards above to each step, then extracts the output from the `type:"result"`
  * message (success) or throws (fail-closed).
  */
@@ -163,7 +166,10 @@ export function createQueryRunner(deps: QueryRunnerDeps = {}): StepRunner {
       permissionMode: "plan",
       // Guard 5: isolated from the operator's settings (CLAUDE.md, rules, hooks).
       settingSources: [],
+      // Guard 6: only the agent's tools exist for the model; none declared ⇒ none.
+      tools: agent.tools ?? [],
     };
+    // Pre-approves those same tools; it restricts nothing by itself.
     if (agent.tools) options.allowedTools = agent.tools;
     if (agent.disallowedTools) options.disallowedTools = agent.disallowedTools;
     if (agent.model) options.model = agent.model;

@@ -10,9 +10,13 @@
 
 > Model: Claude Opus 5.6.
 
+### 🔒 Fixed
+
+- **A step is now offered only the tools its agent declares.** `createQueryRunner` passed them as `allowedTools`, which pre-approves tools without restricting them: `Bash`, `Edit` and `Write` were offered in the 27 live sessions of 2026-12-26, behind `permissionMode: "plan"` alone (none was called; `StructuredOutput` was the only tool used). The runner now also sets the SDK's `tools` option, to an empty list when the agent declares none, as the WF-000 router does. Two hermetic tests; removing the fix turns exactly those two red. Suite 694/32/0 of 726. **Not yet observed live**: that the model is no longer offered these tools, and that structured output still works with an empty list.
+
 ### 📝 Documentation
 
-- **ADR-0012 (proposed) and its pilot protocol: a step given a client file must quote each fact from it or declare it absent.** Nothing is built. The protocol fixes the facts, the three arms and the decision thresholds before any code or run. Writing it surfaced a defect, not fixed here: the runner passes the agent's tools as `allowedTools`, which approves tools without restricting them, so `Bash`, `Edit` and `Write` were offered in the 27 live sessions of 2026-12-26 (none was called; `StructuredOutput` was the only tool used).
+- **ADR-0012 (proposed) and its pilot protocol: a step given a client file must quote each fact from it or declare it absent.** Nothing is built. The protocol fixes the facts, the three arms and the decision thresholds before any code or run. Writing it surfaced the tool-restriction defect fixed above.
 
 ---
 

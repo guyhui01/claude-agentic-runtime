@@ -46,6 +46,10 @@ router calls, 3 WF-001 steps): `Bash`, `Edit` and `Write` were offered in all 27
 called was `StructuredOutput`. `permissionMode: "plan"` is therefore the only barrier today, and no
 working directory is set. A step must not read untrusted documents before its tools are restricted.
 
+> **Annotation 2026-12-26.** Tools are now restricted in `createQueryRunner` (`tools` set to the
+> agent's list, empty when none), proven offline, not yet observed live. The working directory is
+> still not set: it is needed only for arm C of the pilot.
+
 ## What this does not prove
 
 - **That the quote supports the value.** The gate proves the words exist. Reading them correctly

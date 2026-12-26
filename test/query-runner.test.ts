@@ -76,6 +76,21 @@ describe("createQueryRunner — query() → StepRunner adapter (§2.4-B.3)", () 
     expect(opts.maxBudgetUsd).toBe(DEFAULT_CAPS.maxBudgetUsd);
   });
 
+  it("restricts the offered tools to the agent's own list (allowedTools only pre-approves)", async () => {
+    const q = fakeQuery([successResult({ result: "ok" })]);
+    await createQueryRunner({ query: q, env: emptyEnv })(call());
+    expect(q.lastParams!.options!.tools).toEqual(["Read", "Grep", "Glob"]);
+  });
+
+  it("offers no tool at all when the agent declares none (empty or missing list)", async () => {
+    const { tools: _omitted, ...withoutTools } = AGENT;
+    for (const agent of [{ ...AGENT, tools: [] }, withoutTools]) {
+      const q = fakeQuery([successResult({ result: "ok" })]);
+      await createQueryRunner({ query: q, env: emptyEnv })(call({ agent }));
+      expect(q.lastParams!.options!.tools).toEqual([]);
+    }
+  });
+
   it("serializes a non-string input to JSON for the prompt", async () => {
     const q = fakeQuery([successResult({ result: "ok" })]);
     const runner = createQueryRunner({ query: q, env: emptyEnv });

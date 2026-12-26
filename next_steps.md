@@ -7,7 +7,7 @@
 
 ---
 
-## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; next = restrict the runner's tools, then the ADR-0012 pilot
+## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; next = smoke the tool restriction, then the ADR-0012 pilot
 
 > **2026-12-26 — year-end dependency lot.** Merged on Guy's GO, one at a time, each tested on its
 > rebased head: #94 `cross-spawn` 7.1.2 (`a5e374e`), #98 `hono` 4.13.28 (`30116e6`), #97 dev group
@@ -20,8 +20,10 @@
 > 0. **Evolution chosen by Guy on 2026-12-26: evidence-bound steps** — `docs/adr/0012-evidence-bound-steps.md`
 >    (Proposed) and `docs/discovery/evidence-bound-steps-pilot.md`. Stage 1 first: `createQueryRunner`
 >    passes `allowedTools`, which does not restrict; `Bash`/`Edit`/`Write` were offered in 27 of 27
->    live sessions on 2026-12-26 and never called. Fix with the SDK's `tools` option. The catalog is
->    not touched before a conclusive pilot.
+>    live sessions on 2026-12-26 and never called. **Stage 1 coded the same day** (`tools` option,
+>    694/32/0 of 726), NOT live-proven: smoke the router and WF-001, then read the tools offered in
+>    the SDK transcripts. Stage 2 = dossier, oracle, gate. The catalog is not touched before a
+>    conclusive pilot.
 > 1. **Full workflows live on the 5.6 models, one at a time, in a dedicated session.** Done on
 >    2026-12-26, one run each: router accuracy 20/20 and P11 (Opus 5.6, catalog `v5.1.0`), the 4
 >    router attack cases (Opus 5.6, `v5.0.1`), WF-001 on both models. Left: WF-002/003/004/006/008 on
