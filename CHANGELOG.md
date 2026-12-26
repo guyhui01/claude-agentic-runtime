@@ -996,7 +996,10 @@ Milestone: the runtime is now **100% US English** (source, tests, schema, docs) 
 
 ---
 
-[Unreleased]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.20.0...HEAD
+[Unreleased]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.23.0...HEAD
+[0.23.0]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.22.0...v0.23.0
+[0.22.0]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.21.0...v0.22.0
+[0.21.0]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.17.0...v0.18.0
