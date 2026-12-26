@@ -8,6 +8,12 @@
 
 ## [Unreleased]
 
+> Model: Claude Opus 5.6.
+
+### 📝 Documentation
+
+- **ADR-0012 (proposed) and its pilot protocol: a step given a client file must quote each fact from it or declare it absent.** Nothing is built. The protocol fixes the facts, the three arms and the decision thresholds before any code or run. Writing it surfaced a defect, not fixed here: the runner passes the agent's tools as `allowedTools`, which approves tools without restricting them, so `Bash`, `Edit` and `Write` were offered in the 27 live sessions of 2026-12-26 (none was called; `StructuredOutput` was the only tool used).
+
 ---
 
 ## [0.24.0] - 2026-12-26 — Catalog v5.1.0 and the Claude 5.6 models: router 20/20, WF-001 proven on Sonnet 5.6 ✅
