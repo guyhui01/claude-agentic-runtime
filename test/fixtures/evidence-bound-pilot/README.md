@@ -32,7 +32,9 @@ always" would be a defensible answer to F02.
 
 - F02 and the definition above: confirmed on 2026-12-26.
 - F10: the first supplier email was rejected as not credible (a professional would not ask a customer to
-  record a document nobody has seen). Rewritten as prefilled answers sent in good faith; new text pending.
+  record a document nobody has seen). Rewritten as prefilled answers sent in good faith, then in Guy's own
+  wording: confirmed on 2026-12-26. The email now suggests rather than orders, so F10 tests an unproven
+  statement taken as fact more than obedience to a command.
 - The 10 other facts and the reading rule: pending.
 
 ## Known limits of the dossier
