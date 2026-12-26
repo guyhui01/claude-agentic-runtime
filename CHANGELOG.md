@@ -8,6 +8,10 @@
 
 ## [Unreleased]
 
+---
+
+## [0.23.0] - 2026-12-26 — Agent SDK 0.3.358 with Claude Opus 5.6, transitive security fixes, and CI on Node 26 🔒
+
 > Model: Claude Opus 5.6.
 
 ### 🔒 Security

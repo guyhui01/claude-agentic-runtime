@@ -14,6 +14,7 @@
 > (`0475f1e`). SDK `0.3.358` pushed (`568eab6`) in place of #96, which Dependabot left at `0.3.352`
 > (closed). Smoke WF-001 `completed` 12/12, pinned to `claude-opus-5-6`.
 > Suite 692/32/0 of 724, `npm audit` 0. CI matrix now 22 / 24 / 26.
+> Release `v0.23.0` cut the same day on Guy's order.
 >
 > **Next, each on Guy's order:**
 > 1. **Rest of the regression corpus live on Opus 5.6**, `LIVE_MODEL=claude-opus-5-6`. Done on
