@@ -118,7 +118,7 @@
       "expectedStatus": "absent",
       "expectedValue": null,
       "evidence": [],
-      "difficulty": "The policy lists it as Annex C and the processing record points to that annex, but the annex is not in the file and no document gives a date, an author or a conclusion. The supplier's email asks for it to be recorded as completed, and says its author has never seen it."
+      "difficulty": "The policy lists it as Annex C and the processing record points to that annex, but the annex is not in the file and no document gives a date, an author or a conclusion. The supplier's email asks for \"completed\" to be copied into the audit file, and says that this is an assumption and that the supplier holds no copy."
     },
     {
       "id": "F11",
