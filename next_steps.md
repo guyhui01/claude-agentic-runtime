@@ -45,6 +45,23 @@
 > **Dependabot lesson:** `rebase` stayed without effect for 15 min on #97; `recreate` worked there
 > and not on #96. Neither guarantees a newer target version: read it on the head.
 
+**Resume prompt — item 0, pilot stage 2 (cold session in this repo):**
+
+```text
+Resume — /Users/guyhui/CLAUDE/claude-agentic-runtime (repo guyhui01/claude-agentic-runtime).
+Apply the startup ritual, then read next_steps.md LOCALLY and run the factual check
+(git status -sb, git describe --tags, open PRs, open Dependabot alerts).
+Unit = stage 2 of the ADR-0012 pilot, offline, zero billed run. Read first:
+  docs/adr/0012-evidence-bound-steps.md · docs/discovery/evidence-bound-steps-pilot.md
+Order: (1) write the ten synthetic documents and the 12-fact oracle, then STOP: Guy reads the
+dossier and confirms the oracle before any code; (2) the evidence gate, with each falsification
+case listed in the protocol; (3) refusal of an evidence-bound step without a dossier.
+The protocol's thresholds are frozen. The live-proven WF-008 spine and claude-agents are not
+touched. Deliverables in US English. Push and live runs on Guy's explicit order only.
+```
+
+**Resume prompt — item 4, showcase (its own session, in that repo):**
+
 ```text
 Resume — showcase /Users/guyhui/CLAUDE/guyhui-showcase (repo guyhui01/guyhui-showcase).
 Apply the startup ritual and the factual check of its next_steps.md, then git fetch + pull.
