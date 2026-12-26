@@ -15,7 +15,7 @@
  *
  * ⚠️ Real LIVE run: only with the SDK's `query()` + a real sidecar + OAuth
  * subscription (never `ANTHROPIC_API_KEY`, a runner guard) — on explicit approval
- * + an observed run. The catalog's `modele_recommande` is `claude-sonnet-5`, but the
+ * + an observed run. The catalog's `modele_recommande` is `claude-sonnet-5-6`, but the
  * live PROOF is routed to a top-tier model DESIGNATED BY THE USER (agent/workflow
  * tasks → performant model; a weaker model degrades trace hygiene — WF-005 lesson);
  * route it via `model`.

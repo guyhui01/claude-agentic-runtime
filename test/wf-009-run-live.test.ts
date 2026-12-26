@@ -12,10 +12,10 @@
  * gateway criteria `rh-shortlist-validated` / `sel-candidate-selected`). Auth:
  * subscription OAuth only.
  *
- * Recommended model for this operational workflow: `claude-sonnet-5` (the catalog's
- * `modele_recommande`). Route it with `LIVE_MODEL=claude-sonnet-5`.
+ * Recommended model for this operational workflow: `claude-sonnet-5-6` (the catalog's
+ * `modele_recommande`). Route it with `LIVE_MODEL=claude-sonnet-5-6`.
  *
- * Launch: `LIVE_RUN=1 LIVE_MODEL=claude-sonnet-5 npx vitest run test/wf-009-run-live.test.ts`
+ * Launch: `LIVE_RUN=1 LIVE_MODEL=claude-sonnet-5-6 npx vitest run test/wf-009-run-live.test.ts`
  */
 import { describe, it, expect } from "vitest";
 import { existsSync, writeFileSync, mkdirSync } from "node:fs";

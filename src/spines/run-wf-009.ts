@@ -15,7 +15,7 @@
  *
  * ⚠️ Real LIVE run: only with the SDK's `query()` + a real sidecar + OAuth
  * subscription (never `ANTHROPIC_API_KEY`, a runner guard) — on explicit approval
- * + an observed run. The workflow's recommended model is `claude-sonnet-5`
+ * + an observed run. The workflow's recommended model is `claude-sonnet-5-6`
  * (operational HR deliverables); route it via `model`.
  */
 
@@ -57,7 +57,7 @@ export interface RunWf009Options {
   onStep?: StepProgressHook;
   /**
    * Model override applied to EVERY step agent (SDK alias like "fable"/"opus",
-   * or a full model id like "claude-sonnet-5"). Only used when the resolver is
+   * or a full model id like "claude-sonnet-5-6"). Only used when the resolver is
    * derived from `catalogRoot`; an injected `resolveAgent` owns its definitions
    * entirely. Rationale: route live runs to the workflow's recommended model.
    */

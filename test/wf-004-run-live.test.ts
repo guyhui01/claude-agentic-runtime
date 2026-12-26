@@ -11,11 +11,11 @@
  * otherwise `failed` fail-closed at the first unsatisfied eval gate. Auth:
  * subscription OAuth only.
  *
- * Recommended model for this strategic workflow: `claude-opus-4-8` (the catalog's
- * `modele_recommande`). Route it with `LIVE_MODEL=claude-opus-4-8` (full id — the
- * exact 4.8, not the floating SDK alias).
+ * Recommended model for this strategic workflow: `claude-opus-5-6` (the catalog's
+ * `modele_recommande`). Route it with `LIVE_MODEL=claude-opus-5-6` (full id — the
+ * exact 5.6, not the floating SDK alias).
  *
- * Launch: `LIVE_RUN=1 LIVE_MODEL=claude-opus-4-8 npx vitest run test/wf-004-run-live.test.ts`
+ * Launch: `LIVE_RUN=1 LIVE_MODEL=claude-opus-5-6 npx vitest run test/wf-004-run-live.test.ts`
  */
 import { describe, it, expect } from "vitest";
 import { existsSync, writeFileSync, mkdirSync } from "node:fs";

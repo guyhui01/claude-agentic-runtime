@@ -74,7 +74,7 @@ describe("recordServedModels", () => {
 describe("corpus cases send their calls through the context's query()", () => {
   const emptySidecar: Sidecar = {
     schemaVersion: "1.0.0",
-    catalog: { name: "claude-agents", version: "v5.0.1" },
+    catalog: { name: "claude-agents", version: "v5.1.0" },
     generatedAt: "2026-11-24T00:00:00Z",
     assets: [],
   };

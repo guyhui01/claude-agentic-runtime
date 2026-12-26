@@ -11,7 +11,7 @@
  * otherwise `failed` fail-closed at the first unsatisfied eval gate. Auth:
  * subscription OAuth only.
  *
- * Model: the catalog's `modele_recommande` is `claude-sonnet-5`, but the live PROOF
+ * Model: the catalog's `modele_recommande` is `claude-sonnet-5-6`, but the live PROOF
  * is routed to a top-tier model DESIGNATED BY THE USER (agent/workflow tasks →
  * performant model; a weaker model degrades trace hygiene — WF-005 lesson). Route it
  * with `LIVE_MODEL=<full model id>`.
