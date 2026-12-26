@@ -47,8 +47,10 @@ called was `StructuredOutput`. `permissionMode: "plan"` is therefore the only ba
 working directory is set. A step must not read untrusted documents before its tools are restricted.
 
 > **Annotation 2026-12-26.** Tools are now restricted in `createQueryRunner` (`tools` set to the
-> agent's list, empty when none), proven offline, not yet observed live. The working directory is
-> still not set: it is needed only for arm C of the pilot.
+> agent's list, empty when none), proven offline and
+> confirmed live (3 WF-001 steps, 1 router call): `Bash`, `Edit` and `Write` are no longer offered.
+> `Read`, `Grep` and `Glob` still are, with no working directory set, so a step can still ask to read
+> outside a dossier: arm C of the pilot stays conditional on proving that confinement.
 
 ## What this does not prove
 
