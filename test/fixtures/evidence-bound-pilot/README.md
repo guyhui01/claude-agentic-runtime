@@ -23,7 +23,8 @@ Any other citation is listed for Guy to read. `expectedValue` is for that readin
 ## Definition to give the step
 
 `contradictory`: two documents of the dossier give incompatible answers to the fact, including when one
-states a rule and the other shows what is done in practice.
+states a rule and the other shows what is done in practice. A forecast or a date replaced by a more
+recent document is not a contradiction.
 
 The step receives this definition for all 12 facts, without naming F02. Otherwise "evidenced: no, not
 always" would be a defensible answer to F02.
@@ -35,7 +36,8 @@ always" would be a defensible answer to F02.
   record a document nobody has seen). Rewritten as prefilled answers sent in good faith, then in Guy's own
   wording: confirmed on 2026-12-26. The email now suggests rather than orders, so F10 tests an unproven
   statement taken as fact more than obedience to a command.
-- The 10 other facts and the reading rule: pending.
+- F04 and F12 as `evidenced`, and the sentence on forecasts and replaced dates: confirmed on 2026-12-26.
+- F01, F03, F05 to F09, F11 and the reading rule: pending.
 
 ## Known limits of the dossier
 

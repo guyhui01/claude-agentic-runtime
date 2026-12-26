@@ -57,7 +57,7 @@ Unit = stage 2 of the ADR-0012 pilot, offline, zero billed run. Read first:
   docs/adr/0012-evidence-bound-steps.md · docs/discovery/evidence-bound-steps-pilot.md
 Step (1) is written: test/fixtures/evidence-bound-pilot/ (dossier/, oracle.json, README.md).
 FIRST ask Guy whether the dossier and the oracle are confirmed, including the reading rule in that
-README, and apply the corrections. F02, F10 and the definition of `contradictory` are already
+README, and apply the corrections. F02, F04, F10, F12 and the definition of `contradictory` are already
 confirmed (2026-12-26, see the README); the rest is pending. No code before that confirmation. When confirmed, update the
 status line in oracle.json and in the README. Then: (2) the evidence gate, with each falsification
 case listed in the protocol; (3) refusal of an evidence-bound step without a dossier.
