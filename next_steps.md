@@ -7,7 +7,7 @@
 
 ---
 
-## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; next = ADR-0012 pilot, prepare stage 3 (offline)
+## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; next = ADR-0012 pilot, six live runs (billed, on Guy's GO)
 
 > **2026-12-26 — year-end dependency lot.** Merged on Guy's GO, one at a time, each tested on its
 > rebased head: #94 `cross-spawn` 7.1.2 (`a5e374e`), #98 `hono` 4.13.28 (`30116e6`), #97 dev group
@@ -25,8 +25,9 @@
 >    4 transcripts. **Stage 2 started the same day**: the ten documents and the 12-fact oracle are
 >    written in `test/fixtures/evidence-bound-pilot/` (21 reference quotes found in their documents).
 >    **Confirmed by Guy on 2026-12-26.** **Stage 2 done the same day**: evidence gate, falsification
->    and refusal without a dossier (716/32/0 of 748), offline only. **Next = the live harness and the
->    scorer; the nine runs wait for Guy's go.** The
+>    and refusal without a dossier (716/32/0 of 748), offline only. **Harness and
+>    scorer ready the same day** (744/33/0 of 777). **Next = six live runs, arms A and B, on Guy's
+>    GO; arm C only if arm B is not conclusive.** The
 >    catalog is not touched before a conclusive pilot.
 > 1. **Full workflows live on the 5.6 models, one at a time, in a dedicated session.** Done on
 >    2026-12-26, one run each: router accuracy 20/20 and P11 (Opus 5.6, catalog `v5.1.0`), the 4
@@ -49,22 +50,21 @@
 > **Dependabot lesson:** `rebase` stayed without effect for 15 min on #97; `recreate` worked there
 > and not on #96. Neither guarantees a newer target version: read it on the head.
 
-**Resume prompt — item 0, pilot stage 3 preparation (cold session in this repo):**
+**Resume prompt — item 0, pilot stage 3, live runs (cold session in this repo):**
 
 ```text
 Resume — /Users/guyhui/CLAUDE/claude-agentic-runtime (repo guyhui01/claude-agentic-runtime).
 Apply the startup ritual, then read next_steps.md LOCALLY and run the factual check
 (git status -sb, git describe --tags, open PRs, open Dependabot alerts).
-Unit = prepare stage 3 of the ADR-0012 pilot, offline, zero billed run. Read first:
-  docs/adr/0012-evidence-bound-steps.md · docs/discovery/evidence-bound-steps-pilot.md
-  test/fixtures/evidence-bound-pilot/README.md · src/evidence/evidence-gate.ts
-Stage 2 is done. Dossier, oracle, thresholds and the two quote settings are frozen: do not reopen.
-Now, propose then build: (1) the live harness for arms A and B (arm A = brief only, a plain step
-scored against the oracle, not an evidence-bound step); (2) the deterministic scorer of the
-protocol's measures, including the cause of each rejected quote (typography or invented text);
-(3) arm C only if a canary file proves the step cannot read outside the dossier folder.
-The live-proven WF-008 spine and claude-agents are not touched. Deliverables in US English.
-Push and the nine live runs on Guy's explicit order only.
+Unit = stage 3 of the ADR-0012 pilot: SIX BILLED RUNS, arms A and B, three each. Read first:
+  docs/discovery/evidence-bound-steps-pilot.md · test/evidence-pilot-run-live.test.ts (header)
+Gate, dossier, oracle, brief, scorer, thresholds and decision rule are frozen: do not reopen.
+Ask for my explicit GO before the first run. Then, one launch per run:
+  LIVE_RUN=1 PILOT_ARM=<A|B> PILOT_RUN=<1|2|3> npx vitest run test/evidence-pilot-run-live.test.ts
+Subscription OAuth only, never an API key. A failed run counts and is not replayed: report it raw.
+After the six runs: list the values for me to read against the oracle, then record the result in the
+protocol and in ADR-0012. Arm C only if arm B is not conclusive, on a new GO.
+The live-proven WF-008 spine and claude-agents are not touched. Push on my explicit order only.
 ```
 
 **Resume prompt — item 4, showcase (its own session, in that repo):**

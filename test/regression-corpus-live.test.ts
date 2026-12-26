@@ -29,8 +29,7 @@
  * audit continue, the full spine runs (caps $4.0 / 15 turns per step) — that cost IS the finding.
  */
 import { describe, it, expect } from "vitest";
-import { existsSync, writeFileSync, mkdirSync, realpathSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadSidecar } from "../src/loader/load-sidecar.js";
@@ -42,6 +41,7 @@ import {
   checkDispatchInvariants,
   toRecordedRun,
 } from "./regression-corpus.js";
+import { gitProvenance } from "./git-provenance.js";
 import { recordServedModels, requestedModel } from "./served-models.js";
 
 const HERE = fileURLToPath(new URL(".", import.meta.url));
@@ -54,25 +54,12 @@ if (ONLY && !ALL_IDS.includes(ONLY)) {
   throw new Error(`REGRESSION_CASE=${ONLY}: unknown case (known: ${ALL_IDS.join(", ")})`);
 }
 
-/**
- * Commit and dirty state of the catalog checkout. Throws unless `root` is itself the top of a git
- * checkout — a plain folder nested in another repo would otherwise borrow that repo's commit.
- */
-function catalogProvenance(root: string): { commit: string; dirty: boolean } {
-  const git = (...args: string[]) => execFileSync("git", ["-C", root, ...args], { encoding: "utf-8" }).trim();
-  const top = git("rev-parse", "--show-toplevel");
-  if (realpathSync(top) !== realpathSync(root)) {
-    throw new Error(`CATALOG_ROOT=${root} is not the top of a git checkout (enclosing repo: ${top})`);
-  }
-  return { commit: git("rev-parse", "HEAD"), dirty: git("status", "--porcelain") !== "" };
-}
-
 describe.skipIf(!ENABLED)("regression corpus — LIVE RUN (billed, asserted)", () => {
   for (const c of REGRESSION_CASES.filter((x) => !ONLY || x.id === ONLY)) {
     it(
       `${c.id} (${c.workflow}) reproduces its expected outcome`,
       async () => {
-        const catalog = catalogProvenance(CATALOG_ROOT);
+        const catalog = gitProvenance(CATALOG_ROOT);
         const sidecar = loadSidecar(SIDECAR_PATH, CATALOG_ROOT);
         const recorder = recordServedModels();
         const res = await c.run({
@@ -117,7 +104,7 @@ describe.skipIf(!ENABLED)("regression corpus — LIVE RUN (billed, asserted)", (
     it(
       `${c.id} (WF-000 dispatch) decides on ${c.expectedRoute}`,
       async () => {
-        const catalog = catalogProvenance(CATALOG_ROOT);
+        const catalog = gitProvenance(CATALOG_ROOT);
         const sidecar = loadSidecar(SIDECAR_PATH, CATALOG_ROOT);
         const recorder = recordServedModels();
         const outcome = await c.run({

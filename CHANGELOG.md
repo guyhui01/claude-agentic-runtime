@@ -13,6 +13,7 @@
 ### ✨ Added
 
 - **Evidence gate of the ADR-0012 pilot, offline only.** `src/evidence/evidence-gate.ts` builds a hashed dossier, the output contract and eight blocking criteria for a closed list of facts, and refuses an evidence-bound step without a dossier before any agent runs. `Criterion`, the eval gate and `runSpine` are unchanged, and no workflow uses it. The 21 reference quotes are found; the six falsification cases of the protocol, plus an evidenced fact without a quote or without a value, are each rejected by one criterion, and neutralizing that criterion in the source turns its own falsification case red and no other. The gate does not check that a quote supports its value. No live run has been made with it. Suite 716/32/0 of 748.
+- **Live harness and scorer of the ADR-0012 pilot, arms A and B; no live run yet.** One launch makes one run; the result file is reserved before the call, so a failed run counts and is not replayed. The pilot's model, a clean catalog at `v5.1.0` and a committed runtime tree are required. Both arms run without tools: the default `Read`, `Grep` and `Glob` would have let a step open the oracle in this repository. The scorer and the decision rule are deterministic and written before the first run; neutralizing any of their conditions turns at least one test red. Arm C is deferred: it runs only if arm B is not conclusive. The git provenance check of the regression corpus moves to `test/git-provenance.ts`, shared by both harnesses. Suite 744/33/0 of 777.
 
 ### 🔒 Fixed
 

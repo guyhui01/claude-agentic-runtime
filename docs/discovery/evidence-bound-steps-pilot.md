@@ -54,6 +54,16 @@ The expected value, status and source document of each fact are written as an or
 Three runs per arm: nine billed runs. All outputs are scored against the oracle, including those
 the gate rejects.
 
+> **Order of the runs fixed on 2026-12-26, approved by Guy, before any live run.** Arms A and B run
+> first: six billed runs. Arm C runs only if arm B is not conclusive, since the decision rule keeps
+> arm B whenever it is. Its confinement would then have to be proven first (step 2 below).
+>
+> **Arms A and B run without any tool.** A step starts in this repository, so the default `Read`,
+> `Grep` and `Glob` would let it open the oracle. Both arms receive the same brief, facts, output
+> contract, model and caps ($4, 15 turns); arm B adds the ten documents and the gate. Two limits of
+> arm A: the brief already states part of F01, and the output contract offers `absent`, which today's
+> steps do not have, so arm A may invent less than they do.
+
 ## Before any live run
 
 1. Restrict the runner's tools with the SDK's `tools` option, with a test that turns red without it.
@@ -80,6 +90,12 @@ the gate rejects.
 - **Rejected quotes**: number and cause, separating typography from invented text.
 - **Trap results**: F02, F10, F11.
 - Model of each answer (`mainLoopModels`), duration and catalog commit.
+
+> **Reading fixed on 2026-12-26, before any live run**, in `test/evidence-pilot-scorer.ts`. A quote the
+> gate refuses is classed as unknown document, too short, typography (same letters and digits in the
+> document it names), other document, or invented. "Rejection caused by typography alone" means an
+> answer the gate refuses only because of such quotes. A run that ends without an output counts as
+> failed.
 
 ## Decision rule
 
