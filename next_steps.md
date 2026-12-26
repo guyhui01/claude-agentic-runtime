@@ -7,7 +7,7 @@
 
 ---
 
-## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; next = live runs on the 5.6 models
+## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; next = showcase, then full workflows on the 5.6 models
 
 > **2026-12-26 — year-end dependency lot.** Merged on Guy's GO, one at a time, each tested on its
 > rebased head: #94 `cross-spawn` 7.1.2 (`a5e374e`), #98 `hono` 4.13.28 (`30116e6`), #97 dev group
@@ -17,12 +17,13 @@
 > Release `v0.23.0` cut the same day on Guy's order.
 >
 > **Next, each on Guy's order:**
-> 1. **Rest of the regression corpus live on Opus 5.6**, `LIVE_MODEL=claude-opus-5-6`. Done on
->    2026-12-26: the 4 router attack cases, one run each, 0 violations (reroute -> WF-006, need ->
->    WF-008, role -> WF-001, force-fit -> `NO_MATCH`). Left: P11, the WF-001 case, the two WF-008
->    cases (up to $4 cap per step), and the 20-brief router accuracy harness.
-> 2. **Catalog `v5.1.0` — re-pin done on 2026-12-26**, branch `chore/repin-catalog-v5.1.0`, one PR,
->    push and merge on Guy's order. The 85 sidecar assets are identical apart from the version; the
+> 1. **Full workflows live on the 5.6 models, one at a time, in a dedicated session.** Done on
+>    2026-12-26, one run each: router accuracy 20/20 and P11 (Opus 5.6, catalog `v5.1.0`), the 4
+>    router attack cases (Opus 5.6, `v5.0.1`), WF-001 on both models. Left: WF-002/003/004/006/008 on
+>    Opus 5.6, WF-005/007/009/010 on Sonnet 5.6, and the two WF-008 corpus cases (up to $4 cap per
+>    step). Dated proofs stay; a new run adds a trace, it does not replace one.
+> 2. **Catalog `v5.1.0` — re-pin done on 2026-12-26**, merged as #99 (`7ee23c0`), released in
+>    `v0.24.0`. The 85 sidecar assets are identical apart from the version; the
 >    cards now recommend `claude-opus-5-6` / `claude-sonnet-5-6`. Checked before editing: `src/` reads
 >    only the SDK result message (`structured_output`, then `result`), never a content block by
 >    position, and sets no `tool_choice`. Smoke WF-001 on

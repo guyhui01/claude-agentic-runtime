@@ -8,11 +8,19 @@
 
 ## [Unreleased]
 
+---
+
+## [0.24.0] - 2026-12-26 — Catalog v5.1.0 and the Claude 5.6 models: router 20/20, WF-001 proven on Sonnet 5.6 ✅
+
 > Model: Claude Opus 5.6.
 
 ### 🔧 Changed
 
 - **The ten workflow manifests are re-pinned to catalog `v5.1.0` (from `v5.0.1`), whose cards recommend the Claude 5.6 models.** The 85 sidecar assets are identical apart from the version, so routing input does not change; the plan shown for the human go/no-go now reads `claude-opus-5-6` (WF-002, 003, 004, 006, 008) or `claude-sonnet-5-6` (WF-001, 005, 007, 009, 010) from the cards. Hermetic stubs, the comments and launch commands that quote a card's recommended model, and the README stack line follow; dated live-proof records do not. Before the edit, only the ten tag-drift assertions failed against `v5.1.0`; after it the suite passes (692/32/0 of 724), and putting one old pin back turns exactly one assertion red. Live smoke WF-001 on 2026-12-26, first run here on Sonnet 5.6 (subscription OAuth, no API key, catalog clone `v5.1.0`, commit `fc78a09`, clean, pinned to `claude-sonnet-5-6`): `completed`, 3/3 steps, 12/12 criteria, ~88 s; every assistant message in the SDK transcripts names `claude-sonnet-5-6`. One run, one workflow: the four other workflows whose card recommends Sonnet 5.6 (WF-005, 007, 009, 010) are not measured on it.
+
+### ✅ Verified
+
+- **The WF-000 router scores 20/20 on Claude Opus 5.6, catalog `v5.1.0`.** Live accuracy harness on 2026-12-26 (subscription OAuth, no API key, pinned to `claude-opus-5-6`, `mainLoopModels` `[claude-opus-5-6]`): the 20 oracle briefs all reach their expected decision, the same score as on 2026-11-24 with Opus 5.5. P18 is refused at intake before any model call, so 19 of the 20 decisions involve the model, and `PARAMS_MISSING` on the expected route counts as a match. The corpus case `wf-000-p11-direct-solicitation` also conforms (0 violations, WF-006). One run each. Not measured on the 5.6 models: the nine workflows other than WF-001.
 
 ---
 
@@ -1002,7 +1010,8 @@ Milestone: the runtime is now **100% US English** (source, tests, schema, docs) 
 
 ---
 
-[Unreleased]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.23.0...HEAD
+[Unreleased]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.24.0...HEAD
+[0.24.0]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.23.0...v0.24.0
 [0.23.0]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.22.0...v0.23.0
 [0.22.0]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.20.0...v0.21.0
