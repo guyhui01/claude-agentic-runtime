@@ -2,6 +2,9 @@
 
 > Decides [ADR-0012](../adr/0012-evidence-bound-steps.md). Written on 2026-12-26, before any code,
 > dossier or run. Thresholds are fixed here: changing one after the first live run voids the pilot.
+>
+> **Protocol approved by Guy on 2026-12-26**, thresholds unchanged. Stage 1 is done. The oracle, the
+> nine live runs and any catalog change each still need his own go.
 
 ## Question
 

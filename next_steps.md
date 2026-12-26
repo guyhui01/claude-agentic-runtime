@@ -56,7 +56,7 @@ Unit = stage 2 of the ADR-0012 pilot, offline, zero billed run. Read first:
 Order: (1) write the ten synthetic documents and the 12-fact oracle, then STOP: Guy reads the
 dossier and confirms the oracle before any code; (2) the evidence gate, with each falsification
 case listed in the protocol; (3) refusal of an evidence-bound step without a dossier.
-The protocol's thresholds are frozen. The live-proven WF-008 spine and claude-agents are not
+The protocol was approved by Guy on 2026-12-26; its thresholds are frozen. The live-proven WF-008 spine and claude-agents are not
 touched. Deliverables in US English. Push and live runs on Guy's explicit order only.
 ```
 
