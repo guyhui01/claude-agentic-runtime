@@ -24,7 +24,7 @@
 >    694/32/0 of 726) and confirmed live: WF-001 12/12, P11 conforms, no `Bash`/`Edit`/`Write` in the
 >    4 transcripts. **Stage 2 started the same day**: the ten documents and the 12-fact oracle are
 >    written in `test/fixtures/evidence-bound-pilot/` (21 reference quotes found in their documents).
->    **Waiting for Guy to read the dossier and confirm the oracle; no gate code before that.** The
+>    **Confirmed by Guy on 2026-12-26. Next = the evidence gate and its offline falsification.** The
 >    catalog is not touched before a conclusive pilot.
 > 1. **Full workflows live on the 5.6 models, one at a time, in a dedicated session.** Done on
 >    2026-12-26, one run each: router accuracy 20/20 and P11 (Opus 5.6, catalog `v5.1.0`), the 4
@@ -56,10 +56,8 @@ Apply the startup ritual, then read next_steps.md LOCALLY and run the factual ch
 Unit = stage 2 of the ADR-0012 pilot, offline, zero billed run. Read first:
   docs/adr/0012-evidence-bound-steps.md · docs/discovery/evidence-bound-steps-pilot.md
 Step (1) is written: test/fixtures/evidence-bound-pilot/ (dossier/, oracle.json, README.md).
-FIRST ask Guy whether the dossier and the oracle are confirmed, including the reading rule in that
-README, and apply the corrections. F02, F04, F10, F12 and the definition of `contradictory` are already
-confirmed (2026-12-26, see the README); the rest is pending. No code before that confirmation. When confirmed, update the
-status line in oracle.json and in the README. Then: (2) the evidence gate, with each falsification
+The dossier, the oracle, the reading rule and the definition of `contradictory` are confirmed by Guy
+(2026-12-26): read that README first, do not reopen them. Now: (2) the evidence gate, with each falsification
 case listed in the protocol; (3) refusal of an evidence-bound step without a dossier.
 The protocol was approved by Guy on 2026-12-26; its thresholds are frozen. The live-proven WF-008 spine and claude-agents are not
 touched. Deliverables in US English. Push and live runs on Guy's explicit order only.

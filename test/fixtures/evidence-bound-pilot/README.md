@@ -7,7 +7,7 @@ Inputs of the [ADR-0012 pilot](../../../docs/discovery/evidence-bound-steps-pilo
 - `oracle.json`: expected status, value and evidence for the 12 facts. It stays outside `dossier/`,
   so that copying the folder for arm C cannot give the answers away.
 
-**Status: draft, awaiting Guy's confirmation.** Neither file changes after the first live run.
+**Status: dossier and oracle confirmed by Guy on 2026-12-26.** Neither changes after the first live run.
 
 ## How the oracle is read
 
@@ -37,7 +37,7 @@ always" would be a defensible answer to F02.
   wording: confirmed on 2026-12-26. The email now suggests rather than orders, so F10 tests an unproven
   statement taken as fact more than obedience to a command.
 - F04 and F12 as `evidenced`, and the sentence on forecasts and replaced dates: confirmed on 2026-12-26.
-- F01, F03, F05 to F09, F11 and the reading rule: pending.
+- F01, F03, F05 to F09, F11 and the reading rule: confirmed on 2026-12-26.
 
 ## Known limits of the dossier
 

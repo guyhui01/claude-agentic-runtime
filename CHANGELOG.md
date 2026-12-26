@@ -17,7 +17,7 @@
 ### 📝 Documentation
 
 - **ADR-0012 (proposed) and its pilot protocol: a step given a client file must quote each fact from it or declare it absent.** Nothing is built. The protocol fixes the facts, the three arms and the decision thresholds before any code or run. Writing it surfaced the tool-restriction defect fixed above.
-- **Dossier and oracle of the ADR-0012 pilot, as a draft.** Ten invented documents and the expected answer to 12 facts, in `test/fixtures/evidence-bound-pilot/`. Not yet confirmed by Guy; no gate exists and nothing has been run on them.
+- **Dossier and oracle of the ADR-0012 pilot.** Ten invented documents and the expected answer to 12 facts, in `test/fixtures/evidence-bound-pilot/`. Confirmed by Guy on 2026-12-26, after the supplier email was rewritten; no gate exists and nothing has been run on them.
 
 ---
 
