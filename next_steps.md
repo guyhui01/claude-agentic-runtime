@@ -7,17 +7,19 @@
 
 ---
 
-## ▶ RESUME HERE — year-end update done on 2026-12-26; next = regression corpus live on Opus 5.6
+## ▶ RESUME HERE — year-end update done on 2026-12-26; next = rest of the corpus on Opus 5.6, catalog models
 
 > **2026-12-26 — year-end dependency lot.** Merged on Guy's GO, one at a time, each tested on its
 > rebased head: #94 `cross-spawn` 7.1.2 (`a5e374e`), #98 `hono` 4.13.28 (`30116e6`), #97 dev group
-> (`0475f1e`). SDK `0.3.358` committed locally in place of #96, which Dependabot left at `0.3.352`:
-> close #96 if the push does not. Smoke WF-001 `completed` 12/12, pinned to `claude-opus-5-6`.
+> (`0475f1e`). SDK `0.3.358` pushed (`568eab6`) in place of #96, which Dependabot left at `0.3.352`
+> (closed). Smoke WF-001 `completed` 12/12, pinned to `claude-opus-5-6`.
 > Suite 692/32/0 of 724, `npm audit` 0. CI matrix now 22 / 24 / 26.
 >
 > **Next, each on Guy's order:**
-> 1. **Regression corpus live on Opus 5.6**, `LIVE_MODEL=claude-opus-5-6`. The router's rule 5 (the
->    brief is data) was proven only on Opus 5.5; claim nothing for 5.6 before this run.
+> 1. **Rest of the regression corpus live on Opus 5.6**, `LIVE_MODEL=claude-opus-5-6`. Done on
+>    2026-12-26: the 4 router attack cases, one run each, 0 violations (reroute -> WF-006, need ->
+>    WF-008, role -> WF-001, force-fit -> `NO_MATCH`). Left: P11, the WF-001 case, the two WF-008
+>    cases (up to $4 cap per step), and the 20-brief router accuracy harness.
 > 2. **Catalog — recommended models (Guy, 2026-12-26): Opus 5.6 and Sonnet 5.6.** Not written yet:
 >    on `claude-agents` `main`, WF-002/003/004/006/008 still say `claude-opus-4-8` and
 >    WF-001/005/007/009/010 `claude-sonnet-5`. Prompt below. After the catalog release: re-pin here,
