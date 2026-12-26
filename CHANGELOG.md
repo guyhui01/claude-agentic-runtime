@@ -12,8 +12,8 @@
 
 ### ✨ Added
 
-- **Evidence gate of the ADR-0012 pilot, offline only.** `src/evidence/evidence-gate.ts` builds a hashed dossier, the output contract and eight blocking criteria for a closed list of facts, and refuses an evidence-bound step without a dossier before any agent runs. `Criterion`, the eval gate and `runSpine` are unchanged, and no workflow uses it. The 21 reference quotes are found; the six falsification cases of the protocol, plus an evidenced fact without a quote or without a value, are each rejected by one criterion, and neutralizing that criterion in the source turns its own falsification case red and no other. The gate does not check that a quote supports its value. No live run has been made with it. Suite 716/32/0 of 748.
-- **Live harness and scorer of the ADR-0012 pilot, arms A and B; no live run yet.** One launch makes one run; the result file is reserved before the call, so a failed run counts and is not replayed. The pilot's model, a clean catalog at `v5.1.0` and a committed runtime tree are required. Both arms run without tools: the default `Read`, `Grep` and `Glob` would have let a step open the oracle in this repository. The scorer and the decision rule are deterministic and written before the first run; neutralizing any of their conditions turns at least one test red. Arm C is deferred: it runs only if arm B is not conclusive. The git provenance check of the regression corpus moves to `test/git-provenance.ts`, shared by both harnesses. Suite 744/33/0 of 777.
+- **Evidence gate of the ADR-0012 pilot, offline only.** `src/evidence/evidence-gate.ts` builds a hashed dossier, the output contract and eight blocking criteria for a closed list of facts, and refuses an evidence-bound step without a dossier before any agent runs. `Criterion`, the eval gate and `runSpine` are unchanged, and no workflow uses it. The 21 reference quotes are found; the six falsification cases of the protocol, plus an evidenced fact without a quote or without a value, are each rejected by one criterion, and neutralizing that criterion in the source turns its own falsification case red and no other. The gate does not check that a quote supports its value. Suite 716/32/0 of 748.
+- **Live harness and scorer of the ADR-0012 pilot, arms A and B.** One launch makes one run; the result file is reserved before the call, so a failed run counts and is not replayed. The pilot's model, a clean catalog at `v5.1.0` and a committed runtime tree are required. Both arms run without tools: the default `Read`, `Grep` and `Glob` would have let a step open the oracle in this repository. The scorer and the decision rule are deterministic and written before the first run; neutralizing any of their conditions turns at least one test red. Arm C runs only if arm B is not conclusive. The git provenance check of the regression corpus moves to `test/git-provenance.ts`, shared by both harnesses. Suite 744/33/0 of 777.
 
 ### 🔒 Fixed
 
@@ -22,7 +22,11 @@
 ### 📝 Documentation
 
 - **ADR-0012 (proposed) and its pilot protocol: a step given a client file must quote each fact from it or declare it absent.** The protocol fixes the facts, the three arms and the decision thresholds before any gate code or live run. Writing it surfaced the tool-restriction defect fixed above.
-- **Dossier and oracle of the ADR-0012 pilot.** Ten invented documents and the expected answer to 12 facts, in `test/fixtures/evidence-bound-pilot/`. Confirmed by Guy on 2026-12-26, after the supplier email was rewritten. No model has been run on them.
+- **Dossier and oracle of the ADR-0012 pilot.** Ten invented documents and the expected answer to 12 facts, in `test/fixtures/evidence-bound-pilot/`. Confirmed by Guy on 2026-12-26, after the supplier email was rewritten. Live result below.
+
+### ✅ Verified
+
+- **ADR-0012 is accepted: the pilot is conclusive for the documents given in the prompt.** Six live runs on 2026-12-26 (`claude-opus-5-6`, subscription OAuth, no API key, catalog `v5.1.0`, commit `c099d95`): 12 correct facts of 12 in each of the three runs with the dossier, the gate passed each time and the 80 quotes were exact; 2 of 12 in each of the three runs with the brief alone. The benefit shown is coverage of the file, not protection against invention: the brief-only runs invented nothing, and the gate had nothing to refuse live. One synthetic dossier written by Claude. A second one, written by someone else, is now the condition of the catalog pull request. ADR-0011 §1 gains the matching row; no workflow uses the gate yet.
 
 ---
 

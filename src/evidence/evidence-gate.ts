@@ -1,5 +1,5 @@
 /**
- * Evidence gate (ADR-0012, proposed): an evidence-bound step answers a closed list
+ * Evidence gate (ADR-0012): an evidence-bound step answers a closed list
  * of facts from a dossier, and each fact is quoted from it, contradictory, or absent.
  *
  * Deterministic: text search only, no model judges another (ADR-0011 §1). The criteria

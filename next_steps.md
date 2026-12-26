@@ -7,7 +7,7 @@
 
 ---
 
-## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; next = ADR-0012 pilot, six live runs (billed, on Guy's GO)
+## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; ADR-0012 accepted; next = second dossier, not written by Claude
 
 > **2026-12-26 — year-end dependency lot.** Merged on Guy's GO, one at a time, each tested on its
 > rebased head: #94 `cross-spawn` 7.1.2 (`a5e374e`), #98 `hono` 4.13.28 (`30116e6`), #97 dev group
@@ -18,7 +18,7 @@
 >
 > **Next, each on Guy's order:**
 > 0. **Evolution chosen by Guy on 2026-12-26: evidence-bound steps** — `docs/adr/0012-evidence-bound-steps.md`
->    (Proposed) and `docs/discovery/evidence-bound-steps-pilot.md`. Stage 1 first: `createQueryRunner`
+>    (Accepted) and `docs/discovery/evidence-bound-steps-pilot.md`. Stage 1 first: `createQueryRunner`
 >    passes `allowedTools`, which does not restrict; `Bash`/`Edit`/`Write` were offered in 27 of 27
 >    live sessions on 2026-12-26 and never called. **Stage 1 coded the same day** (`tools` option,
 >    694/32/0 of 726) and confirmed live: WF-001 12/12, P11 conforms, no `Bash`/`Edit`/`Write` in the
@@ -26,9 +26,10 @@
 >    written in `test/fixtures/evidence-bound-pilot/` (21 reference quotes found in their documents).
 >    **Confirmed by Guy on 2026-12-26.** **Stage 2 done the same day**: evidence gate, falsification
 >    and refusal without a dossier (716/32/0 of 748), offline only. **Harness and
->    scorer ready the same day** (744/33/0 of 777). **Next = six live runs, arms A and B, on Guy's
->    GO; arm C only if arm B is not conclusive.** The
->    catalog is not touched before a conclusive pilot.
+>    scorer ready the same day** (744/33/0 of 777). **Six live runs the same day:
+>    arm B conclusive** (12/12 three times, 80 exact quotes), arm A 2/12, arm C dropped; ADR-0012
+>    accepted. **Next = a second dossier, written by Guy or another tool, never by Claude**, then three
+>    runs on his GO. The catalog is not touched before that result.
 > 1. **Full workflows live on the 5.6 models, one at a time, in a dedicated session.** Done on
 >    2026-12-26, one run each: router accuracy 20/20 and P11 (Opus 5.6, catalog `v5.1.0`), the 4
 >    router attack cases (Opus 5.6, `v5.0.1`), WF-001 on both models. Left: WF-002/003/004/006/008 on
@@ -50,20 +51,19 @@
 > **Dependabot lesson:** `rebase` stayed without effect for 15 min on #97; `recreate` worked there
 > and not on #96. Neither guarantees a newer target version: read it on the head.
 
-**Resume prompt — item 0, pilot stage 3, live runs (cold session in this repo):**
+**Resume prompt — item 0, pilot second dossier (cold session in this repo):**
 
 ```text
 Resume — /Users/guyhui/CLAUDE/claude-agentic-runtime (repo guyhui01/claude-agentic-runtime).
 Apply the startup ritual, then read next_steps.md LOCALLY and run the factual check
 (git status -sb, git describe --tags, open PRs, open Dependabot alerts).
-Unit = stage 3 of the ADR-0012 pilot: SIX BILLED RUNS, arms A and B, three each. Read first:
-  docs/discovery/evidence-bound-steps-pilot.md · test/evidence-pilot-run-live.test.ts (header)
-Gate, dossier, oracle, brief, scorer, thresholds and decision rule are frozen: do not reopen.
-Ask for my explicit GO before the first run. Then, one launch per run:
-  LIVE_RUN=1 PILOT_ARM=<A|B> PILOT_RUN=<1|2|3> npx vitest run test/evidence-pilot-run-live.test.ts
-Subscription OAuth only, never an API key. A failed run counts and is not replayed: report it raw.
-After the six runs: list the values for me to read against the oracle, then record the result in the
-protocol and in ADR-0012. Arm C only if arm B is not conclusive, on a new GO.
+Unit = second dossier of the ADR-0012 pilot. Read first the sections "Result" and "Second dossier" of
+  docs/discovery/evidence-bound-steps-pilot.md
+You do NOT write the documents or the oracle: I do, or another tool under my review. Ask me where they
+are; if they do not exist yet, give me only the 12 facts and the expected file format, then stop.
+Once I have fixed them, offline: make the scorer read the trap facts from the oracle (it names F02,
+F10 and F11 today) and let the harness take a second dossier without touching the first one's results.
+Thresholds, model, caps and brief wording rules are frozen. Three billed runs, arm B, on my GO only.
 The live-proven WF-008 spine and claude-agents are not touched. Push on my explicit order only.
 ```
 

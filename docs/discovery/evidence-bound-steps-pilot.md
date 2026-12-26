@@ -113,6 +113,50 @@ tools has to earn its extra attack surface.
 replayed. If arm A shows no unsupported fact, the benefit is reported as coverage of the file, not
 as protection against invention.
 
+## Result (2026-12-26): arm B is conclusive
+
+Six live runs on Guy's go: `claude-opus-5-6` (`mainLoopModels`), subscription OAuth, catalog `v5.1.0`,
+runtime commit `c099d95`. None failed. No run called a tool other than `StructuredOutput`, and the
+oracle's text is in none of the six transcripts.
+
+| | Arm A: brief only | Arm B: brief and dossier |
+|---|---|---|
+| Correct facts per run, of 12 | 2, 2, 2 | 12, 12, 12 |
+| Unsupported facts | 0 | 0 |
+| Gate | not applied | passed 3 of 3 |
+| Quotes | none | 80, all exact to the byte |
+| Duration per run | 7 to 9 s | about 20 s |
+
+Arm B meets every condition of the decision rule, F02, F10 and F11 included. The scores were computed
+a second time by a separate script, with the same result. Guy read the values of arm B. Arm A
+answered `absent` to the 12 facts; its 2 correct ones are F10 and F11. **Arm C is not run**: it could
+no longer change the decision.
+
+**What the result does not show, and what is done about it:**
+
+- **Protection against invention.** Arm A invented nothing, so by the rule above the benefit is
+  coverage of the file, with each fact checkable. No further test: arm A was offered `absent`, and
+  removing that option would create the defect to be measured.
+- **How often a model misquotes, or an honest answer is refused.** The gate had nothing to refuse
+  live; that it refuses a false quote is proven offline. The harness records each refused quote with
+  its cause, to be followed in use.
+- **Anything beyond this dossier.** One synthetic file, written by Claude and read by a Claude model,
+  with three nearly identical answers. Hence the second dossier below.
+
+## Second dossier: condition of the catalog pull request
+
+Added on 2026-12-26 after the result, approved by Guy. It does not change the result above.
+
+- **Author**: not Claude. Guy, or another tool under his review; he fixes the oracle before the runs.
+- **Content**: the same 12 facts with other traps: a contradiction on a fact other than F02, other
+  absent facts, longer documents and damaged layout, such as a badly extracted PDF. Still synthetic.
+- **Runs**: three, arm B, same model, caps and thresholds, on Guy's go. The scorer must first read the
+  trap facts from the oracle: it names F02, F10 and F11 today.
+- **If it is not conclusive**, ADR-0012 is amended and the catalog does not change.
+
+Three more runs will not give an error rate either. They show whether the result holds outside a file
+written by Claude.
+
 ## Limits
 
 - Nine runs on one dossier show whether the idea holds, not how often it fails.
@@ -125,4 +169,5 @@ as protection against invention.
 1. Runner tools restricted, on its own: it is useful whatever the pilot decides.
 2. Dossier, oracle, gate and offline falsification. Zero billed runs.
 3. The nine live runs, then the result recorded here and in ADR-0012.
-4. Only if conclusive: the catalog pull request.
+4. The second dossier and its three live runs (added on 2026-12-26).
+5. Only if both are conclusive: the catalog pull request.

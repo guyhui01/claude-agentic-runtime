@@ -51,7 +51,7 @@ Building blocks (the rest is carried by the Claude Agent SDK):
   - [ADR-0009 — Open-core boundary: public runtime proves the method, private control plane owns governed execution](docs/adr/0009-open-core-boundary.md)
   - [ADR-0010 — The output schema owns structure; eval criteria own DoD semantics](docs/adr/0010-schema-owns-structure-criteria-own-dod.md)
   - [ADR-0011 — Non-optional governance made testable: an enumerated guard-set and an adapter/core boundary](docs/adr/0011-non-optional-governance-made-testable.md)
-  - [ADR-0012 — Evidence-bound steps: a fact about a file is quoted from it, or declared absent](docs/adr/0012-evidence-bound-steps.md) *(proposed)*
+  - [ADR-0012 — Evidence-bound steps: a fact about a file is quoted from it, or declared absent](docs/adr/0012-evidence-bound-steps.md)
 - 🔬 [Live-run traces](docs/audit/live-runs/) — every billed live run is versioned verbatim, `completed` and returned-for-rework alike
 - 🚦 [Dispatch discovery](docs/discovery/) — the WF-000 brief contract, coverage matrix, router draft, and V0 plan; the [evidence-bound steps pilot](docs/discovery/evidence-bound-steps-pilot.md) protocol
 - 📏 [Contributing & conventions](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)

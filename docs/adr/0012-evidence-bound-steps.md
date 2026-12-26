@@ -1,6 +1,6 @@
 # ADR-0012 — Evidence-bound steps: a fact about a file is quoted from it, or declared absent
 
-- **Status**: Proposed (2026-12-26) — the gate is built and tested offline, used by no workflow; acceptance waits on the pilot's result
+- **Status**: Accepted (2026-12-26), on the [pilot's result](../discovery/evidence-bound-steps-pilot.md) — no workflow uses the gate yet; the catalog changes only after a second dossier
 - **Decision-maker**: Guy HUI-BON-HOA (assisted by Claude Opus 5.6)
 - **Project context**: POC `claude-agentic-runtime` — what a step is allowed to assert, and what its gate can check
 
@@ -15,7 +15,7 @@ Current models are built for long work over documents, so a step could work from
 Giving it a file without checking what it says about the file would only make unsupported
 statements more convincing.
 
-## Decision (proposed)
+## Decision
 
 A workflow step may be declared **evidence-bound**. It then receives a *dossier* (a closed list of
 text documents, each identified and hashed) and answers a **closed list of facts**. Each fact is:
@@ -52,8 +52,18 @@ working directory is set. A step must not read untrusted documents before its to
 > `Read`, `Grep` and `Glob` still are, with no working directory set, so a step can still ask to read
 > outside a dossier: arm C of the pilot stays conditional on proving that confinement.
 
+## Pilot result (2026-12-26)
+
+With the documents in the prompt, 12 correct facts of 12 in each of three live runs, the gate passed
+each time, and the 80 quotes were exact. With the brief alone, 2 of 12 and no invented fact. **What
+is established is better coverage of the file, with each fact checkable; a reduction of invented
+statements is not.** The documents are given in the prompt; reading them through tools is not retained.
+
 ## What this does not prove
 
+- **That it holds beyond one dossier**, synthetic and written by Claude. A second one, written by
+  someone else, is the condition of any catalog change.
+- **How often a model misquotes, or an honest answer is refused.** The gate had nothing to refuse live.
 - **That the quote supports the value.** The gate proves the words exist. Reading them correctly
   stays a human judgment.
 - **Free prose.** A statement outside the closed list is not checked.
@@ -68,12 +78,13 @@ working directory is set. A step must not read untrusted documents before its to
 
 ## Consequences
 
-- If accepted, ADR-0011 §1 gains a row (its Review trigger fires on any change to the guard-set).
+- ADR-0011 §1 gains a row (its Review trigger fires on any change to the guard-set).
 - Exact quoting can reject an honest answer over a typographic difference. The pilot measures it.
-- The catalog changes only after a conclusive pilot: the WF-008 card and its STEP-01 agent would
+- The catalog changes only after the second dossier is conclusive too: the WF-008 card and its STEP-01 agent would
   then ask for evidence, in a separate `claude-agents` pull request (ADR-0001, ADR-0005).
 
 ## Review trigger
 
-The pilot's result: accept, amend or reject this ADR on
-[its protocol](../discovery/evidence-bound-steps-pilot.md), whose thresholds are fixed beforehand.
+The result of the second dossier, on the thresholds of
+[the pilot protocol](../discovery/evidence-bound-steps-pilot.md): if it is not conclusive, this ADR is
+amended. Also: the first honest answer refused in use.

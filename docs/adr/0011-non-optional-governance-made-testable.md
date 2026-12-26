@@ -54,6 +54,10 @@ doctrine is the property *that the guard fires*, never the content it checks.
 | Typed handoff enforcement | `src/handoff/` | a malformed upstream handoff is rejected downstream, never consumed | ADR-0004 |
 | No LLM-judge-LLM | eval layer contract | verdicts stay deterministic; an LLM judge is an opt-in calibrated exception, not a tier | ADR-0007 |
 | BYO-key / no API key | `src/sdk/query-runner.ts` | a run on `ANTHROPIC_API_KEY` is refused | ADR-0001/0009 |
+| Evidence-bound step | `src/evidence/evidence-gate.ts` | no dossier ⇒ refused before any agent runs; a quote not found in the document it names ⇒ verdict `fail` | ADR-0012 |
+
+> **Annotation 2026-12-26.** The last row was added when ADR-0012 was accepted. It binds the steps
+> declared evidence-bound; no workflow declares one yet.
 
 Adding a guard to the runtime adds a row here; this ADR's Review trigger fires on any change to
 the set.
