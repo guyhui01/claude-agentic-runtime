@@ -10,14 +10,18 @@
 
 > Model: Claude Opus 5.6.
 
+### ✨ Added
+
+- **Evidence gate of the ADR-0012 pilot, offline only.** `src/evidence/evidence-gate.ts` builds a hashed dossier, the output contract and eight blocking criteria for a closed list of facts, and refuses an evidence-bound step without a dossier before any agent runs. `Criterion`, the eval gate and `runSpine` are unchanged, and no workflow uses it. The 21 reference quotes are found; the six falsification cases of the protocol, plus an evidenced fact without a quote or without a value, are each rejected by one criterion, and neutralizing that criterion in the source turns its own falsification case red and no other. The gate does not check that a quote supports its value. No live run has been made with it. Suite 716/32/0 of 748.
+
 ### 🔒 Fixed
 
 - **A step is now offered only the tools its agent declares.** `createQueryRunner` passed them as `allowedTools`, which pre-approves tools without restricting them: `Bash`, `Edit` and `Write` were offered in the 27 live sessions of 2026-12-26, behind `permissionMode: "plan"` alone (none was called; `StructuredOutput` was the only tool used). The runner now also sets the SDK's `tools` option, to an empty list when the agent declares none, as the WF-000 router does. Two hermetic tests; removing the fix turns exactly those two red. Suite 694/32/0 of 726. Confirmed live the same day on `claude-opus-5-6`, catalog `v5.1.0` (subscription OAuth, no API key), by reading the tools listed in the SDK transcripts: the three WF-001 steps are offered `Read`, `Grep`, `Glob` and the router none of the file or shell tools; each session also lists `StructuredOutput` and two SDK-internal entries, `advisor` and `DeferredToolPlaceholder`. WF-001 `completed` 12/12, corpus case P11 conforms with 0 violations, so structured output works with an empty list.
 
 ### 📝 Documentation
 
-- **ADR-0012 (proposed) and its pilot protocol: a step given a client file must quote each fact from it or declare it absent.** Nothing is built. The protocol fixes the facts, the three arms and the decision thresholds before any code or run. Writing it surfaced the tool-restriction defect fixed above.
-- **Dossier and oracle of the ADR-0012 pilot.** Ten invented documents and the expected answer to 12 facts, in `test/fixtures/evidence-bound-pilot/`. Confirmed by Guy on 2026-12-26, after the supplier email was rewritten; no gate exists and nothing has been run on them.
+- **ADR-0012 (proposed) and its pilot protocol: a step given a client file must quote each fact from it or declare it absent.** The protocol fixes the facts, the three arms and the decision thresholds before any gate code or live run. Writing it surfaced the tool-restriction defect fixed above.
+- **Dossier and oracle of the ADR-0012 pilot.** Ten invented documents and the expected answer to 12 facts, in `test/fixtures/evidence-bound-pilot/`. Confirmed by Guy on 2026-12-26, after the supplier email was rewritten. No model has been run on them.
 
 ---
 

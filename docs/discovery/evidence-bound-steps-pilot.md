@@ -66,6 +66,12 @@ the gate rejects.
 4. An evidence-bound step without a dossier is refused with zero agent calls.
 5. The whole suite and strict typecheck pass, and Guy gives his go for the nine runs.
 
+> **Settings fixed on 2026-12-26, approved by Guy, before any live run** (the protocol left them open;
+> no threshold changes): a quote has at least **20 characters** once normalized, and curly and
+> straight quotation marks and apostrophes are equal. Two of the 21 reference quotes contain curly
+> marks and would fail if copied with straight ones. Case, dashes and list markers are compared as
+> written. The value 20 is a judgment, not a measurement.
+
 ## Measures (deterministic, per run)
 
 - **Correct facts**: status as expected, out of 12. For `evidenced`, the cited document must also

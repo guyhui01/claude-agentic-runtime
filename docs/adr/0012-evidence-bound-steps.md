@@ -1,6 +1,6 @@
 # ADR-0012 — Evidence-bound steps: a fact about a file is quoted from it, or declared absent
 
-- **Status**: Proposed (2026-12-26) — nothing is built; acceptance waits on the pilot's result
+- **Status**: Proposed (2026-12-26) — the gate is built and tested offline, used by no workflow; acceptance waits on the pilot's result
 - **Decision-maker**: Guy HUI-BON-HOA (assisted by Claude Opus 5.6)
 - **Project context**: POC `claude-agentic-runtime` — what a step is allowed to assert, and what its gate can check
 

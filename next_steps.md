@@ -7,7 +7,7 @@
 
 ---
 
-## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; next = ADR-0012 pilot, stage 2 (offline)
+## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; next = ADR-0012 pilot, prepare stage 3 (offline)
 
 > **2026-12-26 — year-end dependency lot.** Merged on Guy's GO, one at a time, each tested on its
 > rebased head: #94 `cross-spawn` 7.1.2 (`a5e374e`), #98 `hono` 4.13.28 (`30116e6`), #97 dev group
@@ -24,7 +24,9 @@
 >    694/32/0 of 726) and confirmed live: WF-001 12/12, P11 conforms, no `Bash`/`Edit`/`Write` in the
 >    4 transcripts. **Stage 2 started the same day**: the ten documents and the 12-fact oracle are
 >    written in `test/fixtures/evidence-bound-pilot/` (21 reference quotes found in their documents).
->    **Confirmed by Guy on 2026-12-26. Next = the evidence gate and its offline falsification.** The
+>    **Confirmed by Guy on 2026-12-26.** **Stage 2 done the same day**: evidence gate, falsification
+>    and refusal without a dossier (716/32/0 of 748), offline only. **Next = the live harness and the
+>    scorer; the nine runs wait for Guy's go.** The
 >    catalog is not touched before a conclusive pilot.
 > 1. **Full workflows live on the 5.6 models, one at a time, in a dedicated session.** Done on
 >    2026-12-26, one run each: router accuracy 20/20 and P11 (Opus 5.6, catalog `v5.1.0`), the 4
@@ -47,20 +49,22 @@
 > **Dependabot lesson:** `rebase` stayed without effect for 15 min on #97; `recreate` worked there
 > and not on #96. Neither guarantees a newer target version: read it on the head.
 
-**Resume prompt — item 0, pilot stage 2 (cold session in this repo):**
+**Resume prompt — item 0, pilot stage 3 preparation (cold session in this repo):**
 
 ```text
 Resume — /Users/guyhui/CLAUDE/claude-agentic-runtime (repo guyhui01/claude-agentic-runtime).
 Apply the startup ritual, then read next_steps.md LOCALLY and run the factual check
 (git status -sb, git describe --tags, open PRs, open Dependabot alerts).
-Unit = stage 2 of the ADR-0012 pilot, offline, zero billed run. Read first:
+Unit = prepare stage 3 of the ADR-0012 pilot, offline, zero billed run. Read first:
   docs/adr/0012-evidence-bound-steps.md · docs/discovery/evidence-bound-steps-pilot.md
-Step (1) is written: test/fixtures/evidence-bound-pilot/ (dossier/, oracle.json, README.md).
-The dossier, the oracle, the reading rule and the definition of `contradictory` are confirmed by Guy
-(2026-12-26): read that README first, do not reopen them. Now: (2) the evidence gate, with each falsification
-case listed in the protocol; (3) refusal of an evidence-bound step without a dossier.
-The protocol was approved by Guy on 2026-12-26; its thresholds are frozen. The live-proven WF-008 spine and claude-agents are not
-touched. Deliverables in US English. Push and live runs on Guy's explicit order only.
+  test/fixtures/evidence-bound-pilot/README.md · src/evidence/evidence-gate.ts
+Stage 2 is done. Dossier, oracle, thresholds and the two quote settings are frozen: do not reopen.
+Now, propose then build: (1) the live harness for arms A and B (arm A = brief only, a plain step
+scored against the oracle, not an evidence-bound step); (2) the deterministic scorer of the
+protocol's measures, including the cause of each rejected quote (typography or invented text);
+(3) arm C only if a canary file proves the step cannot read outside the dossier folder.
+The live-proven WF-008 spine and claude-agents are not touched. Deliverables in US English.
+Push and the nine live runs on Guy's explicit order only.
 ```
 
 **Resume prompt — item 4, showcase (its own session, in that repo):**
