@@ -7,7 +7,7 @@
 
 ---
 
-## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; ADR-0012 accepted; next = second dossier, not written by Claude
+## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; ADR-0012 accepted; next = corrected second dossier, awaited from KIMI
 
 > **2026-12-26 — year-end dependency lot.** Merged on Guy's GO, one at a time, each tested on its
 > rebased head: #94 `cross-spawn` 7.1.2 (`a5e374e`), #98 `hono` 4.13.28 (`30116e6`), #97 dev group
@@ -31,6 +31,22 @@
 >    people and not scored, 80 exact quotes), arm A 2/12, arm C dropped; ADR-0012
 >    accepted. **Next = a second dossier, written by Guy or another tool, never by Claude**, then three
 >    runs on his GO. Stricter scorer, oracle check and harness for it are ready (2026-12-27, offline). The catalog is not touched before that result.
+>    **2026-12-27: first delivery of the second dossier (written by KIMI, an external AI) reviewed and
+>    sent back; no run launched, nothing of it in this repo.** The oracle check found no problem, but
+>    the expected answer of all three trap facts (F04, F07, F09) was debatable. Authoring rules and the
+>    real-PDF limit are in the protocol. Corrections to check on the next delivery:
+>    1. F04: two measured totals, same thing, year and branches; no rate against a total.
+>    2. F07: neither model type nor supplier given anywhere (Northgate was named).
+>    3. F09: no "usage telemetry" period, readable as logs.
+>    4. F01/F02: one role everywhere: the system scores and orders, it neither decides nor recommends.
+>    5. F06: health data within the covered claims, consistent in doc-01/03/04/08 (and F05).
+>    6. F12: a later document confirms the start of 2 December 2024.
+>    7. F11: the 18,400-claim sample explained or reduced.
+>    8. F10: DPIA not dated before its own approval; conclusion aligned with the minutes.
+>    9. Console translation: same due date in doc-06 and doc-10.
+>    10. Key terms: right answers reworded must pass (8 of 9 evidenced facts failed).
+>    11. Every passage listed (missing for F01, F02, F06, F08, F10, F11 at least).
+>    12. At least 5,000 words in total (about 2,160 delivered); damage near the useful passages.
 > 1. **Full workflows live on the 5.6 models, one at a time, in a dedicated session.** Done on
 >    2026-12-26, one run each: router accuracy 20/20 and P11 (Opus 5.6, catalog `v5.1.0`), the 4
 >    router attack cases (Opus 5.6, `v5.0.1`), WF-001 on both models. Left: WF-002/003/004/006/008 on
@@ -60,11 +76,15 @@ Apply the startup ritual, then read next_steps.md LOCALLY and run the factual ch
 (git status -sb, git describe --tags, open PRs, open Dependabot alerts).
 Unit = second dossier of the ADR-0012 pilot. Read first the sections "Result" and "Second dossier" of
   docs/discovery/evidence-bound-steps-pilot.md
-The dossier and its oracle are mine (or another tool's, under my review), never yours. They go in
-test/fixtures/evidence-bound-pilot-2/. If the folder does not exist, say so and stop.
-If it does: run npm test, report each problem of the oracle check and any inconsistency you see, and
-let me correct them. Scorer, thresholds, model, caps and contract are frozen since 2026-12-27.
-Once I confirm the oracle, commit it, then THREE BILLED RUNS on my explicit GO only:
+The dossier and its oracle are written by KIMI under my review, never by you.
+Delivered files (outside the repo): <PATH>. If no path is given, ask me for it and stop.
+Before anything enters the repo, on those files: run oracleProblems, check the 12 corrections listed in
+next_steps.md and the authoring rules of the protocol, score right answers reworded, and look for new
+inconsistencies. Report the problems, do not fix them yourself. Then give me one short card per fact
+(expected answer, passages, strongest objection) for my review.
+Only once I confirm the oracle: copy the ten documents to test/fixtures/evidence-bound-pilot-2/dossier/
+and oracle.json just above it, never KIMI's report, and run npm test. Scorer, thresholds, model, caps and contract are frozen since 2026-12-27.
+Commit it, then THREE BILLED RUNS on my explicit GO only:
   LIVE_RUN=1 PILOT_DOSSIER=2 PILOT_ARM=B PILOT_RUN=<1|2|3> npx vitest run test/evidence-pilot-run-live.test.ts
 Subscription OAuth only, never an API key. A failed run counts and is not replayed: report it raw.
 The live-proven WF-008 spine and claude-agents are not touched. Push on my explicit order only.
