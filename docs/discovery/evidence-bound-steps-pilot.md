@@ -235,9 +235,37 @@ none of them unless stated above; they are for the author and for Guy's review.
 Three more runs will not give an error rate either. They show whether the result holds outside a file
 written by Claude.
 
+## Result of the second dossier (2026-12-27): conclusive
+
+Three live runs of arm B on Guy's go: `claude-opus-5-6` (`mainLoopModels`), subscription OAuth, catalog
+`v5.1.0`, runtime commit `97b121c`. Dossier and oracle were committed before the first run. None failed.
+`StructuredOutput` was the only tool called, so no step opened a file, the oracle included.
+
+| | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| Correct facts, of 12 (status, overlapping quote, key terms) | 12 | 12 | 12 |
+| Gate | passed | passed | passed |
+| Quotes, all exact to the byte | 20 | 24 | 19 |
+
+Every condition of the decision rule is met. F04 is `contradictory` with both figures, F07 and F09 are
+`absent`, in all three runs. No quote stops at a line wrap this time.
+
+**What the score does not show:**
+
+- **F05 is incomplete in all three runs.** The oracle expects health data and payment details as well;
+  the model copied the list of the processing record and left both out. Health data is given under
+  F06, payment details nowhere. The only key term, "photo", let it pass. The 12 stands, since the rule
+  was fixed beforehand, but a well-quoted answer can be incomplete: facts that are lists need a person
+  to check that nothing is missing.
+- **The dossier is more independent than the first, not fully.** KIMI wrote it and Grok corrected it,
+  but Claude reviewed it twice, specified most corrections and made four cuts. Guy confirmed the oracle.
+- **One authoring rule is only partly met.** F02 rests on a damaged document alone; F05 mostly, since
+  doc-04 adds general passages.
+- **Nearly identical answers again**: three runs on one dossier are not three independent cases.
+
 ## Limits
 
-- Nine runs on one dossier show whether the idea holds, not how often it fails.
+- Nine runs on two dossiers show whether the idea holds, not how often it fails.
 - A synthetic file is shorter and cleaner than a real one; ten documents fit in one prompt, so the
   pilot cannot show the value of exploration on a large file.
 - The gate does not check that a quote supports its value, nor the AI Act tier.

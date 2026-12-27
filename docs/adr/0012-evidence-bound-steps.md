@@ -1,6 +1,6 @@
 # ADR-0012 — Evidence-bound steps: a fact about a file is quoted from it, or declared absent
 
-- **Status**: Accepted (2026-12-26), on the [pilot's result](../discovery/evidence-bound-steps-pilot.md) — no workflow uses the gate yet; the catalog changes only after a second dossier
+- **Status**: Accepted (2026-12-26), on the [pilot's result](../discovery/evidence-bound-steps-pilot.md) — confirmed on a second dossier (2026-12-27); no workflow uses the gate yet
 - **Decision-maker**: Guy HUI-BON-HOA (assisted by Claude Opus 5.6)
 - **Project context**: POC `claude-agentic-runtime` — what a step is allowed to assert, and what its gate can check
 
@@ -59,10 +59,18 @@ each time, and the 80 quotes were exact. With the brief alone, 2 of 12 and no in
 is established is better coverage of the file, with a quote to start checking each stated fact from;
 a reduction of invented statements is not.** The values were read by people, not scored. The documents are given in the prompt; reading them through tools is not retained.
 
+## Second dossier (2026-12-27)
+
+Three more live runs, on a dossier written by KIMI and corrected by Grok, with stricter scoring: 12 facts
+of 12 each time, the gate passed, the 63 quotes were exact. The condition set for a catalog change is
+met. One defect the score missed: the list of personal data (F05) was incomplete in all three runs.
+
 ## What this does not prove
 
-- **That it holds beyond one dossier**, synthetic and written by Claude. A second one, written by
-  someone else, is the condition of any catalog change.
+- **That it holds on real files.** Both dossiers are synthetic and short, and Claude specified most
+  corrections of the second. Badly extracted PDFs are not measured.
+- **That an answer is complete.** A well-quoted list can miss items, as F05 did. A person checks the
+  facts that are lists.
 - **How often a model misquotes, or an honest answer is refused.** The gate had nothing to refuse live.
 - **That the quote supports the value.** The gate proves the words exist. Reading them correctly
   stays a human judgment. In the pilot some quotes stopped at a line wrap, before part of what the
@@ -81,11 +89,9 @@ a reduction of invented statements is not.** The values were read by people, not
 
 - ADR-0011 §1 gains a row (its Review trigger fires on any change to the guard-set).
 - Exact quoting can reject an honest answer over a typographic difference. The pilot measures it.
-- The catalog changes only after the second dossier is conclusive too: the WF-008 card and its STEP-01 agent would
-  then ask for evidence, in a separate `claude-agents` pull request (ADR-0001, ADR-0005).
+- The second dossier being conclusive, the WF-008 card and its STEP-01 agent can now ask for evidence, in a separate `claude-agents` pull request (ADR-0001, ADR-0005).
 
 ## Review trigger
 
-The result of the second dossier, on the thresholds of
-[the pilot protocol](../discovery/evidence-bound-steps-pilot.md): if it is not conclusive, this ADR is
-amended. Also: the first honest answer refused in use.
+The first honest answer refused in use, the first incomplete list that a person catches in use, or the
+first dossier made of real files.

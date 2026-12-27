@@ -7,7 +7,7 @@
 
 ---
 
-## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; ADR-0012 accepted; next = three billed runs on the second dossier, on Guy's GO
+## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; ADR-0012 accepted; second dossier conclusive; next = catalog PR in a `claude-agents` session
 
 > **2026-12-26 — year-end dependency lot.** Merged on Guy's GO, one at a time, each tested on its
 > rebased head: #94 `cross-spawn` 7.1.2 (`a5e374e`), #98 `hono` 4.13.28 (`30116e6`), #97 dev group
@@ -29,8 +29,8 @@
 >    scorer ready the same day** (744/33/0 of 777). **Six live runs the same day:
 >    arm B conclusive** (12/12 three times on status and document, values read by
 >    people and not scored, 80 exact quotes), arm A 2/12, arm C dropped; ADR-0012
->    accepted. **Next = a second dossier, written by Guy or another tool, never by Claude**, then three
->    runs on his GO. Stricter scorer, oracle check and harness for it are ready (2026-12-27, offline). The catalog is not touched before that result.
+>    accepted. A second dossier, not written by Claude, was the condition of any catalog change; its
+>    stricter scorer, oracle check and harness were coded before it existed.
 >    **2026-12-27: first delivery of the second dossier (written by KIMI, an external AI) reviewed and
 >    sent back; no run launched, nothing of it in this repo.** The oracle check found no problem, but
 >    the expected answer of all three trap facts (F04, F07, F09) was debatable. Authoring rules and the
@@ -40,7 +40,9 @@
 >    **Same day, dossier frozen** in `test/fixtures/evidence-bound-pilot-2/`: corrected by Grok, then four
 >    cuts; oracle confirmed by Guy before any run (F04, F07 and F09 checked by him one by one). One
 >    authoring rule is only partly met: F02 rests on a damaged document alone, F05 mostly (doc-04 adds
->    general passages). To be stated with the result. **No run launched yet.**
+>    general passages). **Three live runs the same day: conclusive**
+>    (12/12 three times, gate 3/3, 63 exact quotes). F05 was incomplete in all three, unseen by the
+>    score. **Next = the catalog pull request, in its own `claude-agents` session** (prompt below).
 > 1. **Full workflows live on the 5.6 models, one at a time, in a dedicated session.** Done on
 >    2026-12-26, one run each: router accuracy 20/20 and P11 (Opus 5.6, catalog `v5.1.0`), the 4
 >    router attack cases (Opus 5.6, `v5.0.1`), WF-001 on both models. Left: WF-002/003/004/006/008 on
@@ -62,21 +64,19 @@
 > **Dependabot lesson:** `rebase` stayed without effect for 15 min on #97; `recreate` worked there
 > and not on #96. Neither guarantees a newer target version: read it on the head.
 
-**Resume prompt — item 0, pilot second dossier (cold session in this repo):**
+**Hand-off prompt — item 0, catalog pull request (cold session in `claude-agents`, not here):**
 
 ```text
-Resume — /Users/guyhui/CLAUDE/claude-agentic-runtime (repo guyhui01/claude-agentic-runtime).
-Apply the startup ritual, then read next_steps.md LOCALLY and run the factual check
-(git status -sb, git describe --tags, open PRs, open Dependabot alerts).
-Unit = second dossier of the ADR-0012 pilot. Read first the sections "Result" and "Second dossier" of
-  docs/discovery/evidence-bound-steps-pilot.md
-The dossier and its oracle are frozen in test/fixtures/evidence-bound-pilot-2/, written by KIMI and Grok
-and confirmed by me on 2026-12-27: never edit them. Run npm test first.
-Scorer, thresholds, model, caps and contract are frozen since 2026-12-27.
-THREE BILLED RUNS on my explicit GO only:
-  LIVE_RUN=1 PILOT_DOSSIER=2 PILOT_ARM=B PILOT_RUN=<1|2|3> npx vitest run test/evidence-pilot-run-live.test.ts
-Subscription OAuth only, never an API key. A failed run counts and is not replayed: report it raw.
-The live-proven WF-008 spine and claude-agents are not touched. Push on my explicit order only.
+Unit = make WF-008 STEP-01 ask for evidence, in /Users/guyhui/CLAUDE/claude-agents.
+Apply the startup ritual, then read LOCALLY, in /Users/guyhui/CLAUDE/claude-agentic-runtime (read only):
+  docs/adr/0012-evidence-bound-steps.md
+  docs/discovery/evidence-bound-steps-pilot.md (both results and the limits)
+Then read the WF-008 card and its STEP-01 agent in the catalog, and propose the smallest change:
+- each fact about the client's file is quoted from it, contradictory, or absent;
+- facts that are lists are checked for completeness by a person (F05 was incomplete in 3 runs of 3);
+- no claim that the gate prevents invention or checks values: the pilot did not show it.
+Explain the change and wait for my OK before editing. The pull request, its merge and any release are on
+my explicit order only. The runtime is not touched: its re-pin is a later unit, after a catalog release.
 ```
 
 **Resume prompt — item 4, showcase (its own session, in that repo):**

@@ -22,12 +22,14 @@
 
 ### 📝 Documentation
 
+- **Second dossier of the ADR-0012 pilot, with its authoring rules.** Ten invented documents and their oracle in `test/fixtures/evidence-bound-pilot-2/`, frozen before any run. The protocol also states the limit on real PDFs. Result below.
 - **ADR-0012 (proposed) and its pilot protocol: a step given a client file must quote each fact from it or declare it absent.** The protocol fixes the facts, the three arms and the decision thresholds before any gate code or live run. Writing it surfaced the tool-restriction defect fixed above.
 - **Dossier and oracle of the ADR-0012 pilot.** Ten invented documents and the expected answer to 12 facts, in `test/fixtures/evidence-bound-pilot/`. Confirmed by Guy on 2026-12-26, after the supplier email was rewritten. Live result below.
 
 ### ✅ Verified
 
 - **ADR-0012 is accepted: the pilot is conclusive for the documents given in the prompt.** Six live runs on 2026-12-26 (`claude-opus-5-6`, subscription OAuth, no API key, catalog `v5.1.0`, commit `c099d95`): the expected status and document for 12 facts of 12 in each of the three runs with the dossier, the gate passed each time and the 80 quotes were exact; 2 of 12 in each of the three runs with the brief alone. The benefit shown is coverage of the file, not protection against invention: the brief-only runs invented nothing, and the gate had nothing to refuse live. Neither the score nor the gate checks the values, which were read by people, and about a third of the quotes stop at a line wrap. One synthetic dossier written by Claude. A second one, written by someone else, is now the condition of the catalog pull request, with stricter measures of quotes and values. ADR-0011 §1 gains the matching row; no workflow uses the gate yet.
+- **The pilot holds on a second dossier, not written by Claude.** Three live runs on 2026-12-27 (`claude-opus-5-6`, subscription OAuth, no API key, catalog `v5.1.0`, commit `97b121c`), with the stricter scoring: 12 facts of 12 in each run, the gate passed each time, the 63 quotes were exact, and the contradiction and the two absent facts were found every time. The score missed one defect: the list of personal data (F05) lacked health data and payment details in all three runs. The dossier was written by KIMI and corrected by Grok; Claude specified most corrections, and Guy confirmed the oracle before the first run. Synthetic, short, and no real PDF. The condition of the catalog pull request is met. Suite 765/33/0 of 798.
 
 ---
 
