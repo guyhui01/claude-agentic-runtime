@@ -26,7 +26,7 @@
 
 ### ✅ Verified
 
-- **ADR-0012 is accepted: the pilot is conclusive for the documents given in the prompt.** Six live runs on 2026-12-26 (`claude-opus-5-6`, subscription OAuth, no API key, catalog `v5.1.0`, commit `c099d95`): 12 correct facts of 12 in each of the three runs with the dossier, the gate passed each time and the 80 quotes were exact; 2 of 12 in each of the three runs with the brief alone. The benefit shown is coverage of the file, not protection against invention: the brief-only runs invented nothing, and the gate had nothing to refuse live. One synthetic dossier written by Claude. A second one, written by someone else, is now the condition of the catalog pull request. ADR-0011 §1 gains the matching row; no workflow uses the gate yet.
+- **ADR-0012 is accepted: the pilot is conclusive for the documents given in the prompt.** Six live runs on 2026-12-26 (`claude-opus-5-6`, subscription OAuth, no API key, catalog `v5.1.0`, commit `c099d95`): the expected status and document for 12 facts of 12 in each of the three runs with the dossier, the gate passed each time and the 80 quotes were exact; 2 of 12 in each of the three runs with the brief alone. The benefit shown is coverage of the file, not protection against invention: the brief-only runs invented nothing, and the gate had nothing to refuse live. Neither the score nor the gate checks the values, which were read by people, and about a third of the quotes stop at a line wrap. One synthetic dossier written by Claude. A second one, written by someone else, is now the condition of the catalog pull request, with stricter measures of quotes and values. ADR-0011 §1 gains the matching row; no workflow uses the gate yet.
 
 ---
 

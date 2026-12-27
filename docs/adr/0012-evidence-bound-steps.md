@@ -54,10 +54,10 @@ working directory is set. A step must not read untrusted documents before its to
 
 ## Pilot result (2026-12-26)
 
-With the documents in the prompt, 12 correct facts of 12 in each of three live runs, the gate passed
+With the documents in the prompt, the expected status and document for 12 facts of 12 in each of three live runs, the gate passed
 each time, and the 80 quotes were exact. With the brief alone, 2 of 12 and no invented fact. **What
-is established is better coverage of the file, with each fact checkable; a reduction of invented
-statements is not.** The documents are given in the prompt; reading them through tools is not retained.
+is established is better coverage of the file, with a quote to start checking each stated fact from;
+a reduction of invented statements is not.** The values were read by people, not scored. The documents are given in the prompt; reading them through tools is not retained.
 
 ## What this does not prove
 
@@ -65,7 +65,8 @@ statements is not.** The documents are given in the prompt; reading them through
   someone else, is the condition of any catalog change.
 - **How often a model misquotes, or an honest answer is refused.** The gate had nothing to refuse live.
 - **That the quote supports the value.** The gate proves the words exist. Reading them correctly
-  stays a human judgment.
+  stays a human judgment. In the pilot some quotes stopped at a line wrap, before part of what the
+  value states, and an answer with every value wrong would have passed.
 - **Free prose.** A statement outside the closed list is not checked.
 - **The legal conclusion.** The AI Act tier remains the agent's opinion, reviewed by a person.
 

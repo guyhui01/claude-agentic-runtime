@@ -116,12 +116,13 @@ as protection against invention.
 ## Result (2026-12-26): arm B is conclusive
 
 Six live runs on Guy's go: `claude-opus-5-6` (`mainLoopModels`), subscription OAuth, catalog `v5.1.0`,
-runtime commit `c099d95`. None failed. No run called a tool other than `StructuredOutput`, and the
-oracle's text is in none of the six transcripts.
+runtime commit `c099d95`. None failed. No run called a tool other than `StructuredOutput`. In
+arm B two values, F09 and F12, are word for word those of the oracle; in all three transcripts that
+text first appears in the model's own answer, so it was not given to it.
 
 | | Arm A: brief only | Arm B: brief and dossier |
 |---|---|---|
-| Correct facts per run, of 12 | 2, 2, 2 | 12, 12, 12 |
+| Correct facts per run, of 12 (status and document, not the value) | 2, 2, 2 | 12, 12, 12 |
 | Unsupported facts | 0 | 0 |
 | Gate | not applied | passed 3 of 3 |
 | Quotes | none | 80, all exact to the byte |
@@ -135,13 +136,28 @@ no longer change the decision.
 **What the result does not show, and what is done about it:**
 
 - **Protection against invention.** Arm A invented nothing, so by the rule above the benefit is
-  coverage of the file, with each fact checkable. No further test: arm A was offered `absent`, and
+  coverage of the file, with a quote to start checking each stated fact from. No further test: arm A was offered `absent`, and
   removing that option would create the defect to be measured.
 - **How often a model misquotes, or an honest answer is refused.** The gate had nothing to refuse
   live; that it refuses a false quote is proven offline. The harness records each refused quote with
   its cause, to be followed in use.
 - **Anything beyond this dossier.** One synthetic file, written by Claude and read by a Claude model,
   with three nearly identical answers. Hence the second dossier below.
+
+**What a second reading of the result found (2026-12-26).** The decision rule is met and unchanged,
+but the score says less than "12 correct facts" suggests:
+
+- **Neither the score nor the gate checks a value.** With every value of run B1 replaced by "WRONG",
+  the score is still 12 and the gate still passes. That the values are right rests on Guy's reading
+  and Claude's.
+- **Neither checks that a quote is relevant.** With every quote replaced by the first 40 characters of
+  the document it names, the result is the same. On a stricter measure, computed afterwards, where a
+  quote must overlap the oracle's passage, the three runs keep 12 and that altered answer falls to 2.
+- **Quotes are cut at the line wrap**: 10, 9 and 10 of the 27, 27 and 26. Some values therefore say
+  more than their quotes: for F08, Dublin and the standard contractual clauses are right, but the
+  quoted text stops just before them.
+- **The definition of `contradictory` describes the traps.** It names a rule against practice (F02)
+  and a replaced forecast or date (F04, F12). Those results were helped by it.
 
 ## Second dossier: condition of the catalog pull request
 
@@ -150,8 +166,13 @@ Added on 2026-12-26 after the result, approved by Guy. It does not change the re
 - **Author**: not Claude. Guy, or another tool under his review; he fixes the oracle before the runs.
 - **Content**: the same 12 facts with other traps: a contradiction on a fact other than F02, other
   absent facts, longer documents and damaged layout, such as a badly extracted PDF. Still synthetic.
-- **Runs**: three, arm B, same model, caps and thresholds, on Guy's go. The scorer must first read the
-  trap facts from the oracle: it names F02, F10 and F11 today.
+- **Contradiction**: of a kind the definition does not describe, such as two incompatible figures. The
+  definition itself does not change.
+- **Stricter measures**, coded before the runs: a cited quote must overlap a passage of the oracle, and
+  the value must contain the key terms the oracle fixes for that fact (for example "41,260"). The
+  output contract asks for whole sentences. The scorer reads the trap facts from the oracle: it names
+  F02, F10 and F11 today.
+- **Runs**: three, arm B, same model, caps and thresholds, on Guy's go.
 - **If it is not conclusive**, ADR-0012 is amended and the catalog does not change.
 
 Three more runs will not give an error rate either. They show whether the result holds outside a file

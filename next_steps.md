@@ -27,7 +27,8 @@
 >    **Confirmed by Guy on 2026-12-26.** **Stage 2 done the same day**: evidence gate, falsification
 >    and refusal without a dossier (716/32/0 of 748), offline only. **Harness and
 >    scorer ready the same day** (744/33/0 of 777). **Six live runs the same day:
->    arm B conclusive** (12/12 three times, 80 exact quotes), arm A 2/12, arm C dropped; ADR-0012
+>    arm B conclusive** (12/12 three times on status and document, values read by
+>    people and not scored, 80 exact quotes), arm A 2/12, arm C dropped; ADR-0012
 >    accepted. **Next = a second dossier, written by Guy or another tool, never by Claude**, then three
 >    runs on his GO. The catalog is not touched before that result.
 > 1. **Full workflows live on the 5.6 models, one at a time, in a dedicated session.** Done on
@@ -61,8 +62,11 @@ Unit = second dossier of the ADR-0012 pilot. Read first the sections "Result" an
   docs/discovery/evidence-bound-steps-pilot.md
 You do NOT write the documents or the oracle: I do, or another tool under my review. Ask me where they
 are; if they do not exist yet, give me only the 12 facts and the expected file format, then stop.
+The oracle also needs, per evidenced fact, the key terms its value must contain; the contradiction must
+be of a kind the definition does not describe (for example two incompatible figures).
 Once I have fixed them, offline: make the scorer read the trap facts from the oracle (it names F02,
-F10 and F11 today) and let the harness take a second dossier without touching the first one's results.
+F10 and F11 today), require a cited quote to overlap an oracle passage and the value to contain the key
+terms, ask for whole sentences in the output contract, and let the harness take a second dossier without touching the first one's results.
 Thresholds, model, caps and brief wording rules are frozen. Three billed runs, arm B, on my GO only.
 The live-proven WF-008 spine and claude-agents are not touched. Push on my explicit order only.
 ```
