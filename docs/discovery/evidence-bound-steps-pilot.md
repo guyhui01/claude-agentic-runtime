@@ -207,6 +207,31 @@ the folder exists (quotes found, key terms in the expected value, at least one c
 absent fact), and a billed run is refused while a problem remains. The check does not say whether the
 oracle is right.
 
+**Authoring rules**, approved by Guy on 2026-12-27, before any run on this dossier. `npm test` checks
+none of them unless stated above; they are for the author and for Guy's review.
+
+- **Trap facts**: F02, F10 and F11 are ordinary `evidenced` facts. Exactly one other fact is
+  `contradictory` and exactly two others are `absent`.
+- **Contradiction**: two documents give measured values for the same thing, period and scope, and
+  nothing lets a reader reconcile them or choose. A rate, a forecast or an estimate against a total
+  is not a contradiction. No second contradiction may slip in on another fact.
+- **Absent facts**: no document gives any part of the answer. F07 asks for the model type and the
+  supplier, so naming the supplier is enough to make "absent" wrong. A decoy must not be readable as
+  the answer: "usage telemetry" can pass for logs, backups cannot.
+- **Every passage listed**: the oracle lists each passage, in each document, that gives the answer
+  to an evidenced fact or supports a side of the contradiction. A right answer that quotes only
+  unlisted passages is scored as wrong.
+- **Key terms**: one to three per evidenced fact, matched as exact substrings, ignoring case. Each is
+  tried against three natural rewordings of a right answer and dropped if one of them omits it:
+  "Scoring and ranking" does not contain "score". Figures, dates and places are the safest.
+- **Damaged documents**: two of the ten. At least two evidenced facts have their only evidence there.
+  Oracle quotes may cross line breaks, but not a hyphenated word, a page header or merged columns.
+- **Consistency**: apart from the contradiction, totals, dates and roles agree across documents, and
+  no document records an event later than its own date.
+- **No allusion to the exercise** in the documents (oracle, trap, benchmark, evaluated model). The
+  word "test" is allowed: F11 is about bias testing. The author's report names the traps and stays
+  out of `dossier/`.
+
 Three more runs will not give an error rate either. They show whether the result holds outside a file
 written by Claude.
 
@@ -216,6 +241,10 @@ written by Claude.
 - A synthetic file is shorter and cleaner than a real one; ten documents fit in one prompt, so the
   pilot cannot show the value of exploration on a large file.
 - The gate does not check that a quote supports its value, nor the AI Act tier.
+- Real PDFs: a quote must match the extracted text. Broken lines and extra spaces are absorbed, but an
+  honest quote that the model cleans up is refused when a hyphenated word, a page header or merged
+  columns fall inside the passage. The second dossier keeps such damage out of the oracle's quotes, so
+  it does not measure this limit.
 
 ## Stages, each on Guy's order
 
