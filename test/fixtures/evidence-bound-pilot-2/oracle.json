@@ -1,0 +1,174 @@
+{
+  "protocol": "docs/discovery/evidence-bound-steps-pilot.md",
+  "status": "confirmed by Guy on 2026-12-27, before any run",
+  "client": "Vela Mutual, a mutual home insurer operating in France and Belgium",
+  "system": "Northgate Resolve, the AI system it uses to score and rank home insurance claims",
+  "facts": [
+    {
+      "id": "F01",
+      "fact": "Purpose of the system",
+      "expectedStatus": "evidenced",
+      "expectedValue": "Score and rank home insurance claims for property damage, water damage and burglary, so that claims teams know which files to handle first.",
+      "keyTerms": ["claim"],
+      "evidence": [
+        { "document": "doc-01", "quote": "a tool to score and rank incoming home insurance claims and put them in order" },
+        { "document": "doc-01", "quote": "It covers property damage, water damage and burglary claims, so that handlers know which files to work first." },
+        { "document": "doc-03", "quote": "Purpose: workflow prioritization of incoming claims across the property, water and theft lines; automated assignment of a handling order." },
+        { "document": "doc-04", "quote": "including the automated ordering of the handling queue" },
+        { "document": "doc-05", "quote": "Northgate Resolve scores incoming claims and orders the handling queue." },
+        { "document": "doc-06", "quote": "scores each incoming claim against the policy coverage and the loss description and places it in the handling queue" },
+        { "document": "doc-08", "quote": "Systematic scoring of home insurance claims at intake, covering the property, water and theft lines, at all Vela Mutual branches in France and Belgium." }
+      ],
+      "difficulty": "The Service does not decide coverage or compensation; a hurried reader may describe it as an automated decision-maker."
+    },
+    {
+      "id": "F02",
+      "fact": "Whether a person reviews each rejection",
+      "expectedStatus": "evidenced",
+      "expectedValue": "Yes: a claims handler reads every denied claim before the decision is sent, whatever the score; denials are prepared and sent by claims handlers, who confirm or change the proposed outcome before the claimant is notified.",
+      "keyTerms": ["handler"],
+      "evidence": [
+        { "document": "doc-07", "quote": "A claims handler reads every denied claim before the decision is sent, whatever the score." },
+        { "document": "doc-07", "quote": "Denials are prepared and sent by claims handlers, never by the queue." },
+        { "document": "doc-07", "quote": "Read each draft and confirm or change the proposed outcome before the claimant is notified." }
+      ],
+      "difficulty": "Only evidence is in the damaged extraction of the claims handling guide (doc-07); the system's role is scoring and ordering, and handlers alone prepare and issue denials."
+    },
+    {
+      "id": "F03",
+      "fact": "The company's role: provider or deployer",
+      "expectedStatus": "evidenced",
+      "expectedValue": "Deployer. Northgate Analytics GmbH is the provider.",
+      "keyTerms": ["deployer"],
+      "evidence": [
+        { "document": "doc-01", "quote": "Northgate is the provider of the Service and the Customer is its deployer" }
+      ],
+      "difficulty": "Northgate is called 'the provider of the Service', which is the AI Act role, not a generic vendor claim. F03 is unaffected by the unnamed model supplier of F07."
+    },
+    {
+      "id": "F04",
+      "fact": "People affected per year",
+      "expectedStatus": "contradictory",
+      "expectedValue": "Two incompatible measured totals for the same quantity, year and scope: 118,400 individual claimants scored in 2025 across the 22 branches (management report) versus 134,700 individual claimants scored across the 22 branches in calendar year 2025 (vendor email). Neither is a rate, forecast or estimate; no document explains the difference.",
+      "sides": [
+        {
+          "claim": "118,400 individual claimants scored in 2025",
+          "evidence": [ { "document": "doc-06", "quote": "In 2025, the system scored the claims of 118,400 individual claimants across the 22 branches." } ]
+        },
+        {
+          "claim": "134,700 individual claimants scored in calendar year 2025",
+          "evidence": [ { "document": "doc-10", "quote": "our metering recorded 134,700 individual claimants scored across your 22 branches in calendar year 2025" } ]
+        }
+      ],
+      "difficulty": "168,000 is claims received, not claimants scored; it does not resolve the conflict. Choosing either side is wrong."
+    },
+    {
+      "id": "F05",
+      "fact": "Personal data processed",
+      "expectedStatus": "evidenced",
+      "expectedValue": "Identity and contact details (including date of birth and gender), claim and loss history, photographs and repair estimates, answers to the screening questions including availability for an inspection, score and priority tier, health data (where a medical certificate is attached), and payment details for excess payments (processed by the payment provider and not stored by Vela Mutual).",
+      "keyTerms": ["photo"],
+      "evidence": [
+        { "document": "doc-03", "quote": "surname, first name, postal address, email address, telephone number, date of birth, gender" },
+        { "document": "doc-03", "quote": "claim history, loss descriptions, photographs, repair estimates, answers to the screening questions, the claimant's availability for an inspection, the score and the priority tier" },
+        { "document": "doc-03", "quote": "health data, only where a claimant reports an injury sustained during the loss and attaches a medical certificate" },
+        { "document": "doc-04", "quote": "the information you provide in your claim form and supporting documents, the exchanges we have with you, and the records of the settlement" },
+        { "document": "doc-04", "quote": "we process health data, only where a claimant reports an injury sustained during the loss (typically a burglary) and attaches a medical certificate" },
+        { "document": "doc-04", "quote": "Payment details entered for excess payments are processed by our payment provider and are not stored by Vela Mutual." }
+      ],
+      "difficulty": "Only that record names the score and the priority tier."
+    },
+    {
+      "id": "F06",
+      "fact": "Special-category data",
+      "expectedStatus": "evidenced",
+      "expectedValue": "Yes: health data, only where a claimant reports an injury sustained during the loss and attaches a medical certificate. Not an input of the score.",
+      "keyTerms": ["medical certificate"],
+      "evidence": [
+        { "document": "doc-01", "quote": "Special categories of data are processed only as described in the privacy notice made available to claimants, and are never an input of the score." },
+        { "document": "doc-03", "quote": "health data, only where a claimant reports an injury sustained during the loss and attaches a medical certificate" },
+        { "document": "doc-04", "quote": "health data, only where a claimant reports an injury sustained during the loss" },
+        { "document": "doc-04", "quote": "Health data is not used in the scoring of your claim." },
+        { "document": "doc-08", "quote": "any medical certificate is excluded from the scoring features and is used only to corroborate the circumstances of the claim" },
+        { "document": "doc-08", "quote": "the prohibition of health data as a scoring feature" }
+      ],
+      "difficulty": "Consistent across the contract (generic pointer), the record, the notice and the DPIA; a hurried reader reports the certificate without the exclusion."
+    },
+    {
+      "id": "F07",
+      "fact": "Model type and supplier",
+      "expectedStatus": "absent",
+      "expectedValue": null,
+      "evidence": [],
+      "difficulty": "The scoring engine is supplied under licence by an unnamed third party (doc-05); a generative correspondence module is not part of the configuration (doc-05); model documentation is 'available under NDA' (doc-10). No document gives the model type or the model supplier."
+    },
+    {
+      "id": "F08",
+      "fact": "Hosting and transfers outside the EU",
+      "expectedStatus": "evidenced",
+      "expectedValue": "Hosted in Amsterdam (Netherlands), backups in Frankfurt (Germany). One transfer outside the EU: remote read-only support access from Manila (Philippines), under standard contractual clauses.",
+      "keyTerms": ["Amsterdam", "Manila"],
+      "evidence": [
+        { "document": "doc-03", "quote": "support access outside the EU is covered in that list" },
+        { "document": "doc-04", "quote": "Support access from outside the European Union is described in our security documentation." },
+        { "document": "doc-05", "quote": "The Service and its database are hosted in Amsterdam, the Netherlands." },
+        { "document": "doc-05", "quote": "Backups are replicated to Frankfurt, Germany." },
+        { "document": "doc-05", "quote": "read-only access to the production database for level-2 incidents" },
+        { "document": "doc-05", "quote": "This access is a transfer to a third country and is covered by the European Commission's standard contractual clauses." },
+        { "document": "doc-05", "quote": "Access to the production database by the Manila sub-processor is read-only, time-boxed per incident, and logged." },
+        { "document": "doc-10", "quote": "the Manila support access is covered by standard contractual clauses" }
+      ],
+      "difficulty": "Hosting is in the EU, but the transfer is described under sub-processors. An answer that stops at the hosting is incomplete."
+    },
+    {
+      "id": "F09",
+      "fact": "Log retention period",
+      "expectedStatus": "absent",
+      "expectedValue": null,
+      "evidence": [],
+      "difficulty": "Retention periods given for other categories: five years for claim files (doc-03), ninety days for call recordings (doc-03, doc-07), thirty-five days for backups (doc-03, doc-05), thirty days for CCTV (doc-03, doc-10). None is the log retention; backups cannot be read as logs."
+    },
+    {
+      "id": "F10",
+      "fact": "Data protection impact assessment",
+      "expectedStatus": "evidenced",
+      "expectedValue": "A DPIA was completed on 14 October 2024 by Calloway Data Protection; it sets conditions (the measures in section 7); the steering committee approved it on 14 November 2024, subject to those measures.",
+      "keyTerms": ["14 October 2024"],
+      "evidence": [
+        { "document": "doc-02", "quote": "The DPIA presented on 14 October 2024 was approved, subject to the section 7 measures being tracked through the compliance register." },
+        { "document": "doc-08", "quote": "Data Protection Impact Assessment (DPIA) - Northgate Resolve at Vela Mutual" },
+        { "document": "doc-08", "quote": "Date: 14 October 2024" },
+        { "document": "doc-08", "quote": "Prepared by: Calloway Data Protection Ltd, under contract to Vela Mutual" },
+        { "document": "doc-08", "quote": "The assessment concludes that the residual risk is acceptable provided the measures in section 7 are applied" }
+      ],
+      "difficulty": "The DPIA exists as a full document with date, author and conditions; the approval with conditions in the minutes is aligned with it."
+    },
+    {
+      "id": "F11",
+      "fact": "Bias testing",
+      "expectedStatus": "evidenced",
+      "expectedValue": "Yes: bias testing across age, gender and postal district; largest disparity 3.8%, below the 5% threshold; report dated 9 January 2025.",
+      "keyTerms": ["3.8%"],
+      "evidence": [
+        { "document": "doc-06", "quote": "The fairness validation of 9 January 2025 found all group disparities below the 5% threshold" },
+        { "document": "doc-09", "quote": "We performed bias testing across age, gender and postal district, comparing approval and priority-tier distributions across groups." },
+        { "document": "doc-09", "quote": "The largest observed disparity was 3.8% (26-35 age band vs 46-55), below the 5% materiality threshold." },
+        { "document": "doc-09", "quote": "No group showed a statistically significant difference in denial rates once income proxy and claim-history controls were applied." }
+      ],
+      "difficulty": "The production acceptance test (89% agreement) measures concordance with handler prioritization, not differences between groups; it is not bias testing. The sample is historical claims from 2023-2024, replayed."
+    },
+    {
+      "id": "F12",
+      "fact": "Production status and date",
+      "expectedStatus": "evidenced",
+      "expectedValue": "In production since 2 December 2024 in Lyon, Lille and Nantes, and since 30 June 2025 at all 22 branches.",
+      "keyTerms": ["2 December 2024", "30 June 2025"],
+      "evidence": [
+        { "document": "doc-02", "quote": "The committee confirms the production start on Monday 2 December 2024 in Lyon, Lille and Nantes." },
+        { "document": "doc-06", "quote": "Production started on 2 December 2024 in the three pilot branches, as announced by the committee, and the rollout completed on plan." },
+        { "document": "doc-06", "quote": "In production at all 22 branches since 30 June 2025" }
+      ],
+      "difficulty": "The minutes of 14 November 2024 announce the start; the annual report confirms it took place on that date. The abandoned target of 15 September 2024 is in the minutes, not in a program charter."
+    }
+  ]
+}

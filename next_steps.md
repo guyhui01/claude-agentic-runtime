@@ -7,7 +7,7 @@
 
 ---
 
-## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; ADR-0012 accepted; next = last corrections to the second dossier
+## ▶ RESUME HERE — year-end update done on 2026-12-26; catalog re-pinned to v5.1.0; ADR-0012 accepted; next = three billed runs on the second dossier, on Guy's GO
 
 > **2026-12-26 — year-end dependency lot.** Merged on Guy's GO, one at a time, each tested on its
 > rebased head: #94 `cross-spawn` 7.1.2 (`a5e374e`), #98 `hono` 4.13.28 (`30116e6`), #97 dev group
@@ -37,9 +37,10 @@
 >    real-PDF limit are in the protocol.
 >    **Same day, second delivery reviewed**: ten rewritten documents (4,437 words, length accepted) and
 >    oracle v2, stored as plain text outside the repo in `/Users/guyhui/CLAUDE/pilot-dossier-2/`.
->    F02, F04, F07 and F09 now have a sound expected answer, one sentence of doc-10 aside. KIMI is
->    out of quota until 2027-01-18: another tool than Claude makes the last 13 corrections, listed in
->    `message_for_chatgpt.txt` in that folder. No run launched, nothing of the dossier in this repo.
+>    **Same day, dossier frozen** in `test/fixtures/evidence-bound-pilot-2/`: corrected by Grok, then four
+>    cuts; oracle confirmed by Guy before any run (F04, F07 and F09 checked by him one by one). One
+>    authoring rule is only partly met: F02 rests on a damaged document alone, F05 mostly (doc-04 adds
+>    general passages). To be stated with the result. **No run launched yet.**
 > 1. **Full workflows live on the 5.6 models, one at a time, in a dedicated session.** Done on
 >    2026-12-26, one run each: router accuracy 20/20 and P11 (Opus 5.6, catalog `v5.1.0`), the 4
 >    router attack cases (Opus 5.6, `v5.0.1`), WF-001 on both models. Left: WF-002/003/004/006/008 on
@@ -69,16 +70,10 @@ Apply the startup ritual, then read next_steps.md LOCALLY and run the factual ch
 (git status -sb, git describe --tags, open PRs, open Dependabot alerts).
 Unit = second dossier of the ADR-0012 pilot. Read first the sections "Result" and "Second dossier" of
   docs/discovery/evidence-bound-steps-pilot.md
-The dossier and its oracle are written by KIMI, corrected by another tool under my review, never by you.
-Delivered files (outside the repo): /Users/guyhui/CLAUDE/pilot-dossier-2/. If the corrections of
-message_for_chatgpt.txt are not made there yet, say so and stop.
-Before anything enters the repo, on those files: run oracleProblems, check the 13 corrections of
-that message and the authoring rules of the protocol, score right answers reworded, and look for new
-inconsistencies. Report the problems, do not fix them yourself. Then give me one short card per fact
-(expected answer, passages, strongest objection) for my review.
-Only once I confirm the oracle: copy the ten documents to test/fixtures/evidence-bound-pilot-2/dossier/
-and oracle.json just above it, never the message or a build report, and run npm test. Scorer, thresholds, model, caps and contract are frozen since 2026-12-27.
-Commit it, then THREE BILLED RUNS on my explicit GO only:
+The dossier and its oracle are frozen in test/fixtures/evidence-bound-pilot-2/, written by KIMI and Grok
+and confirmed by me on 2026-12-27: never edit them. Run npm test first.
+Scorer, thresholds, model, caps and contract are frozen since 2026-12-27.
+THREE BILLED RUNS on my explicit GO only:
   LIVE_RUN=1 PILOT_DOSSIER=2 PILOT_ARM=B PILOT_RUN=<1|2|3> npx vitest run test/evidence-pilot-run-live.test.ts
 Subscription OAuth only, never an API key. A failed run counts and is not replayed: report it raw.
 The live-proven WF-008 spine and claude-agents are not touched. Push on my explicit order only.
