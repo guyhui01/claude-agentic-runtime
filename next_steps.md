@@ -30,7 +30,7 @@
 >    arm B conclusive** (12/12 three times on status and document, values read by
 >    people and not scored, 80 exact quotes), arm A 2/12, arm C dropped; ADR-0012
 >    accepted. **Next = a second dossier, written by Guy or another tool, never by Claude**, then three
->    runs on his GO. The catalog is not touched before that result.
+>    runs on his GO. Stricter scorer, oracle check and harness for it are ready (2026-12-27, offline). The catalog is not touched before that result.
 > 1. **Full workflows live on the 5.6 models, one at a time, in a dedicated session.** Done on
 >    2026-12-26, one run each: router accuracy 20/20 and P11 (Opus 5.6, catalog `v5.1.0`), the 4
 >    router attack cases (Opus 5.6, `v5.0.1`), WF-001 on both models. Left: WF-002/003/004/006/008 on
@@ -60,14 +60,13 @@ Apply the startup ritual, then read next_steps.md LOCALLY and run the factual ch
 (git status -sb, git describe --tags, open PRs, open Dependabot alerts).
 Unit = second dossier of the ADR-0012 pilot. Read first the sections "Result" and "Second dossier" of
   docs/discovery/evidence-bound-steps-pilot.md
-You do NOT write the documents or the oracle: I do, or another tool under my review. Ask me where they
-are; if they do not exist yet, give me only the 12 facts and the expected file format, then stop.
-The oracle also needs, per evidenced fact, the key terms its value must contain; the contradiction must
-be of a kind the definition does not describe (for example two incompatible figures).
-Once I have fixed them, offline: make the scorer read the trap facts from the oracle (it names F02,
-F10 and F11 today), require a cited quote to overlap an oracle passage and the value to contain the key
-terms, ask for whole sentences in the output contract, and let the harness take a second dossier without touching the first one's results.
-Thresholds, model, caps and brief wording rules are frozen. Three billed runs, arm B, on my GO only.
+The dossier and its oracle are mine (or another tool's, under my review), never yours. They go in
+test/fixtures/evidence-bound-pilot-2/. If the folder does not exist, say so and stop.
+If it does: run npm test, report each problem of the oracle check and any inconsistency you see, and
+let me correct them. Scorer, thresholds, model, caps and contract are frozen since 2026-12-27.
+Once I confirm the oracle, commit it, then THREE BILLED RUNS on my explicit GO only:
+  LIVE_RUN=1 PILOT_DOSSIER=2 PILOT_ARM=B PILOT_RUN=<1|2|3> npx vitest run test/evidence-pilot-run-live.test.ts
+Subscription OAuth only, never an API key. A failed run counts and is not replayed: report it raw.
 The live-proven WF-008 spine and claude-agents are not touched. Push on my explicit order only.
 ```
 

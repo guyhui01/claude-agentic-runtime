@@ -113,7 +113,9 @@ export function evidenceOutputSchema(facts: readonly FactQuestion[]): JsonSchema
           description:
             "« evidenced »: at least one quote. « contradictory »: quotes from at least two " +
             "different documents. « absent »: empty. Each quote is copied exactly from one " +
-            `continuous passage, at least ${MIN_QUOTE_LENGTH} characters long.`,
+            `continuous passage, at least ${MIN_QUOTE_LENGTH} characters long, in whole sentences (or ` +
+            "whole list items or log lines): a sentence that runs over several lines is quoted to its " +
+            "end. The quotes together cover everything the value states.",
         },
       }),
       { min: facts.length, max: facts.length },

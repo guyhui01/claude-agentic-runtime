@@ -1,14 +1,24 @@
 /** Offline tests of the ADR-0012 pilot: arms (mocked `query`) and scorer. No SDK call. */
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { QueryFn } from "../src/sdk/query-runner.js";
-import { scoreRun, unmetConditions, type ScoredRun } from "./evidence-pilot-scorer.js";
 import {
+  oracleProblems,
+  scoreRun,
+  unmetConditions,
+  type OracleFact,
+  type ScoredRun,
+} from "./evidence-pilot-scorer.js";
+import {
+  PILOT_FOLDERS,
   PILOT_MODEL,
-  pilotDossier,
+  firstPilot,
+  loadPilot,
   pilotInput,
-  pilotOracle,
   runPilotArm,
 } from "./evidence-pilot.js";
+
+const { oracle: pilotOracle, dossier: pilotDossier } = firstPilot;
 
 interface Answer {
   id: string;
@@ -52,6 +62,18 @@ describe("pilot arms", () => {
     expect(calls[0]!.options?.tools).toEqual([]);
     expect(calls[0]!.options?.allowedTools ?? []).toEqual([]);
     expect(calls[0]!.options?.model).toBe(PILOT_MODEL);
+  });
+
+  it("keep the approved brief of the first dossier word for word", () => {
+    expect(firstPilot.brief).toBe(
+      "Client: Brelmont Logistics, a logistics company operating in France, Belgium and the Netherlands. " +
+        "Mission: AI Act and GDPR compliance audit of the AI system it uses to sort job applications. " +
+        "Before any legal qualification, establish the twelve facts listed below.",
+    );
+  });
+
+  it("refuse a dossier whose oracle does not name the client and the system", () => {
+    expect(() => loadPilot(PILOT_FOLDERS["1"], true)).toThrow("`client` and `system` are required");
   });
 
   it("differ only by the ten documents", () => {
@@ -142,8 +164,8 @@ describe("pilot decision rule", () => {
   const fake = "Log lines are kept for 18 months and are then deleted";
 
   it("is conclusive on three good runs, or with one answer rejected for an invented quote", () => {
-    expect(unmetConditions([good(), good(), good()])).toEqual([]);
-    expect(unmetConditions([good(), good(), rejected(fake)])).toEqual([]);
+    expect(unmetConditions([good(), good(), good()], pilotOracle)).toEqual([]);
+    expect(unmetConditions([good(), good(), rejected(fake)], pilotOracle)).toEqual([]);
   });
 
   it.each<[string, ScoredRun[]]>([
@@ -162,12 +184,98 @@ describe("pilot decision rule", () => {
     ["no answer rejected for typography alone", [rejected(typo)]],
   ])("fails only on: %s", (condition, bad) => {
     const runs = [...bad, good(), good(), good()].slice(0, 3);
-    expect(unmetConditions(runs)).toEqual([condition]);
+    expect(unmetConditions(runs, pilotOracle)).toEqual([condition]);
   });
 
   it("is not conclusive when a run gave no output, and needs exactly three runs", () => {
     const failed: ScoredRun = { gatePassed: false, failedCriteria: [], score: null };
-    expect(unmetConditions([good(), good(), failed])).not.toEqual([]);
-    expect(() => unmetConditions([good(), good()])).toThrow();
+    expect(unmetConditions([good(), good(), failed], pilotOracle)).not.toEqual([]);
+    expect(() => unmetConditions([good(), good()], pilotOracle)).toThrow();
+  });
+});
+
+describe("stricter scoring, second dossier", () => {
+  /** The first dossier with key terms added in memory: its files and its result do not change. */
+  const TERMS: Record<string, string[]> = { F04: ["41,260"], F09: ["12 months"] };
+  const oracle: OracleFact[] = pilotOracle.map((f) =>
+    f.expectedStatus === "evidenced"
+      ? { ...f, keyTerms: TERMS[f.id] ?? [f.expectedValue!.split(" ")[0]!] }
+      : f,
+  );
+  const strict = (output: unknown) => scoreRun("B", output, oracle, pilotDossier, true);
+  const wrong = (output: unknown) =>
+    strict(output).facts.filter((f) => !f.correct).map((f) => f.id);
+
+  it("gives 12 of 12 to the oracle's own answer", () => {
+    expect(wrong(perfect())).toEqual([]);
+  });
+
+  it("refuses an answer whose values are all wrong", () => {
+    const output = perfect();
+    for (const f of output.facts) f.value = "WRONG";
+    expect(score(output).correctFacts).toBe(12);
+    expect(strict(output).correctFacts).toBe(3);
+  });
+
+  it("refuses quotes that are only the start of the right document", () => {
+    const output = perfect();
+    for (const q of output.facts.flatMap((f) => f.evidence)) {
+      q.quote = pilotDossier.documents.find((d) => d.id === q.document)!.text.slice(0, 40);
+    }
+    expect(score(output).correctFacts).toBe(12);
+    expect(strict(output).correctFacts).toBe(2);
+  });
+
+  it("accepts a quote that shares part of the oracle's passage", () => {
+    const quote = "and are then deleted automatically. Key users can export them by site";
+    expect(wrong(altered("F09", (a) => (a.evidence[0]!.quote = quote)))).toEqual([]);
+  });
+
+  it("refuses another passage of the right document, and key terms in part", () => {
+    const quote = "Tamarsk Select writes one line for each event";
+    expect(wrong(altered("F09", (a) => (a.evidence[0]!.quote = quote)))).toEqual(["F09"]);
+    expect(wrong(altered("F04", (a) => (a.value = "41,000 candidates")))).toEqual(["F04"]);
+    expect(wrong(altered("F09", (a) => (a.value = "12 MONTHS")))).toEqual([]);
+  });
+
+  it("reads the trap facts from the oracle", () => {
+    const run = (): ScoredRun => ({ gatePassed: true, failedCriteria: [], score: score(perfect()) });
+    const other = oracle.map((f) => (f.id === "F09" ? { ...f, expectedStatus: "absent" as const } : f));
+    expect(unmetConditions([run(), run(), run()], other)).toEqual(["F09 absent in all three runs"]);
+  });
+
+  describe("oracle check", () => {
+    const problems = (id?: string, change?: (f: OracleFact) => void) => {
+      const copy = structuredClone(oracle);
+      if (id) change!(copy.find((f) => f.id === id)!);
+      return oracleProblems(copy, firstPilot.facts, pilotDossier);
+    };
+
+    it("accepts a complete oracle", () => {
+      expect(problems()).toEqual([]);
+    });
+
+    it.each<[string, string, (f: OracleFact) => void]>([
+      ["the 12 facts differ", "F01", (f) => (f.fact = "Something else")],
+      ["no contradictory fact", "F02", (f) => Object.assign(f, { expectedStatus: "absent", sides: [] })],
+      ["evidenced without a quote", "F09", (f) => (f.evidence = [])],
+      ["evidenced without key terms", "F09", (f) => delete f.keyTerms],
+      ["needs two sides", "F02", (f) => f.sides![0]!.evidence.push(...f.sides!.pop()!.evidence)],
+      ["needs two documents", "F02", (f) => (f.sides![0]!.evidence = f.sides![1]!.evidence)],
+      ["absent with a quote", "F11", (f) => (f.evidence = [{ document: "doc-07", quote: "Log lines are kept for 12 months" }])],
+      ["unknown status", "F09", (f) => Object.assign(f, { expectedStatus: "present" })],
+      ["quote refused (invented)", "F09", (f) => (f.evidence![0]!.quote = "Log lines are kept for 18 months")],
+      ["blank key term", "F09", (f) => f.keyTerms!.push(" ")],
+      ["not in expectedValue", "F09", (f) => (f.keyTerms = ["18 months"])],
+    ])("reports: %s", (message, id, change) => {
+      const found = problems(id, change);
+      expect(found).toHaveLength(1);
+      expect(found[0]).toContain(message);
+    });
+  });
+
+  it.skipIf(!existsSync(PILOT_FOLDERS["2"]))("the second dossier's oracle is usable", () => {
+    const second = loadPilot(PILOT_FOLDERS["2"], true);
+    expect(oracleProblems(second.oracle, firstPilot.facts, second.dossier)).toEqual([]);
   });
 });

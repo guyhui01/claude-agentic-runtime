@@ -168,12 +168,44 @@ Added on 2026-12-26 after the result, approved by Guy. It does not change the re
   absent facts, longer documents and damaged layout, such as a badly extracted PDF. Still synthetic.
 - **Contradiction**: of a kind the definition does not describe, such as two incompatible figures. The
   definition itself does not change.
-- **Stricter measures**, coded before the runs: a cited quote must overlap a passage of the oracle, and
+- **Stricter measures**, coded on 2026-12-27 before the dossier existed: a cited quote must overlap a passage of the oracle, and
   the value must contain the key terms the oracle fixes for that fact (for example "41,260"). The
-  output contract asks for whole sentences. The scorer reads the trap facts from the oracle: it names
-  F02, F10 and F11 today.
+  output contract asks for whole sentences. The scorer reads the trap facts from the oracle. The request
+  for whole sentences changes the contract the first dossier was run with, so the two results are not
+  a controlled comparison.
 - **Runs**: three, arm B, same model, caps and thresholds, on Guy's go.
 - **If it is not conclusive**, ADR-0012 is amended and the catalog does not change.
+
+**Format**, in `test/fixtures/evidence-bound-pilot-2/`:
+
+- `dossier/`: files named `doc-01-<name>.md` (or `.txt`), `doc-02-…`, two digits. The step sees the
+  id (`doc-01`), not the file name.
+- `oracle.json`, outside `dossier/`, in the format of the first one, with `client` and `system` added
+  (they complete the brief, whose wording does not change) and `keyTerms` for each evidenced fact:
+
+```json
+{
+  "client": "<name>, a <kind of company> operating in <countries>",
+  "system": "the AI system it uses to <task>",
+  "facts": [
+    {
+      "id": "F04",
+      "fact": "People affected per year",
+      "expectedStatus": "evidenced",
+      "expectedValue": "41,260 individual candidates",
+      "keyTerms": ["41,260"],
+      "evidence": [{ "document": "doc-09", "quote": "Individual candidates: 41,260" }]
+    }
+  ]
+}
+```
+
+The 12 ids and wordings are those of the first oracle, in the same order. A `contradictory` fact has
+`sides` instead of `evidence`; an `absent` one has neither quote nor key term. Key terms should be
+what no right answer can leave out: a figure, a name, a place. `npm test` checks the oracle as soon as
+the folder exists (quotes found, key terms in the expected value, at least one contradiction and one
+absent fact), and a billed run is refused while a problem remains. The check does not say whether the
+oracle is right.
 
 Three more runs will not give an error rate either. They show whether the result holds outside a file
 written by Claude.
