@@ -8,6 +8,10 @@
 
 ## [Unreleased]
 
+---
+
+## [0.25.0] - 2026-12-27 — Evidence gate: facts quoted from the client's file (ADR-0012), and steps limited to the tools they declare 🔒
+
 > Model: Claude Opus 5.6.
 
 ### ✨ Added
@@ -23,7 +27,7 @@
 ### 📝 Documentation
 
 - **Second dossier of the ADR-0012 pilot, with its authoring rules.** Ten invented documents and their oracle in `test/fixtures/evidence-bound-pilot-2/`, frozen before any run. The protocol also states the limit on real PDFs. Result below.
-- **ADR-0012 (proposed) and its pilot protocol: a step given a client file must quote each fact from it or declare it absent.** The protocol fixes the facts, the three arms and the decision thresholds before any gate code or live run. Writing it surfaced the tool-restriction defect fixed above.
+- **ADR-0012 and its pilot protocol: a step given a client file must quote each fact from it or declare it absent.** The protocol fixes the facts, the three arms and the decision thresholds before any gate code or live run. Writing it surfaced the tool-restriction defect fixed above.
 - **Dossier and oracle of the ADR-0012 pilot.** Ten invented documents and the expected answer to 12 facts, in `test/fixtures/evidence-bound-pilot/`. Confirmed by Guy on 2026-12-26, after the supplier email was rewritten. Live result below.
 
 ### ✅ Verified
@@ -1033,7 +1037,8 @@ Milestone: the runtime is now **100% US English** (source, tests, schema, docs) 
 
 ---
 
-[Unreleased]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.24.0...HEAD
+[Unreleased]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.25.0...HEAD
+[0.25.0]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.24.0...v0.25.0
 [0.24.0]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.23.0...v0.24.0
 [0.23.0]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.22.0...v0.23.0
 [0.22.0]: https://github.com/guyhui01/claude-agentic-runtime/compare/v0.21.0...v0.22.0
